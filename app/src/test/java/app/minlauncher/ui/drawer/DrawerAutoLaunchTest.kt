@@ -3,7 +3,7 @@ package app.minlauncher.ui.drawer
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.test.core.app.ActivityScenario
 import app.minlauncher.data.AppModel

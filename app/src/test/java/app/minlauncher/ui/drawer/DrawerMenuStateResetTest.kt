@@ -1,13 +1,14 @@
 package app.minlauncher.ui.drawer
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import app.minlauncher.testing.TestMainActivity
 import app.minlauncher.ui.fakeApps
 import app.minlauncher.ui.launchLauncher
@@ -68,7 +69,10 @@ class DrawerMenuStateResetTest {
             composeRule.onNodeWithTag("drawer.appRename").performClick()
             composeRule.onNodeWithTag("drawer.renameInput").assertIsDisplayed()
 
+            composeRule.onNodeWithTag("drawer.list").performTouchInput { swipeUp() }
+            composeRule.waitForIdle()
             composeRule.onNodeWithTag("drawer.list").performScrollToIndex(apps.lastIndex)
+            composeRule.waitForIdle()
             composeRule.onNodeWithTag("drawer.renameInput").assertDoesNotExist()
 
             composeRule.onNodeWithTag("drawer.list").performScrollToIndex(0)
