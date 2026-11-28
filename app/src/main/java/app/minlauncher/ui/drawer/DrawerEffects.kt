@@ -1,6 +1,7 @@
 package app.minlauncher.ui.drawer
 
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,7 +17,6 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.SoftwareKeyboardController
-import androidx.compose.ui.text.input.TextFieldValue
 import app.minlauncher.data.AppModel
 import app.minlauncher.data.Constants
 import kotlinx.coroutines.delay
@@ -37,7 +37,7 @@ internal fun rememberPullDownExit(onExitDrawer: () -> Unit): NestedScrollConnect
                 available: Offset,
                 source: NestedScrollSource,
             ): Offset {
-                if (source == NestedScrollSource.Drag && available.y > 10f) exitDrawer()
+                if (source == NestedScrollSource.UserInput && available.y > 10f) exitDrawer()
                 return Offset.Zero
             }
         }
@@ -51,8 +51,9 @@ internal fun rememberPullDownExit(onExitDrawer: () -> Unit): NestedScrollConnect
  * composition is in progress.
  *
  * It is additionally gated on the user having edited the query during this
- * composition's lifetime: the query is [androidx.compose.runtime.saveable.rememberSaveable]d
- * by the screen, so it can be non-empty before any user input when it was
+ * composition's lifetime: the query lives in a
+ * [androidx.compose.foundation.text.input.rememberTextFieldState] (savable
+ * internally) so it can be non-empty before any user input when it was
  * restored after rotation/process death. A restored query must not launch the
  * app the user searched earlier — not on the first effect run, and not on a
  * later run when the app list arrives asynchronously after process death.
@@ -60,7 +61,7 @@ internal fun rememberPullDownExit(onExitDrawer: () -> Unit): NestedScrollConnect
 @Composable
 internal fun AutoLaunchOnSingleResult(
     filtered: List<AppModel>,
-    query: TextFieldValue,
+    query: TextFieldState,
     userEditedQuery: Boolean,
     flag: Int,
     callbacks: DrawerCallbacks,
@@ -81,7 +82,7 @@ private fun isSoleAppResult(filtered: List<AppModel>): Boolean =
     filtered.size == 1 && filtered[0] !is AppModel.PrivateSpaceHeader
 
 private fun autoLaunchAllowed(
-    query: TextFieldValue,
+    query: TextFieldState,
     flag: Int,
     isCjkKeyboard: Boolean,
 ): Boolean =

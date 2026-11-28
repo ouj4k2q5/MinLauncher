@@ -14,14 +14,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.maxLengthReject
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,7 +45,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.minlauncher.R
@@ -158,9 +162,7 @@ internal fun RenameRow(
     val keyboard = LocalSoftwareKeyboardController.current
     val renameFocus = remember { FocusRequester() }
     val realName = remember(app.appPackage, app.user) { getAppName(context, app.appPackage, app.user) }
-    var value by remember(app) {
-        mutableStateOf(TextFieldValue(app.appLabel, TextRange(0, app.appLabel.length)))
-    }
+    val value = rememberTextFieldState(app.appLabel, TextRange(0, app.appLabel.length))
 
     fun save(label: String) {
         if (label.isNotBlank()) {
@@ -175,11 +177,10 @@ internal fun RenameRow(
     ) {
         RenameTextField(
             value = value,
-            onValueChange = { value = it },
             palette = rows.palette,
             hint = realName,
             focusRequester = renameFocus,
-            onDone = { save(value.text.trim()) },
+            onDone = { save(value.text.toString().trim()) },
             modifier = Modifier.weight(1f),
         )
         MenuButton(
@@ -191,7 +192,7 @@ internal fun RenameRow(
                     testTag = "drawer.saveRename",
                 ) {
                     keyboard?.hide()
-                    val label = value.text.trim()
+                    val label = value.text.toString().trim()
                     if (label.isNotBlank()) {
                         save(label)
                     } else {
@@ -224,8 +225,7 @@ internal fun RenameRow(
 @Suppress("LongParameterList") // plain wiring of the rename field's inputs
 @Composable
 private fun RenameTextField(
-    value: TextFieldValue,
-    onValueChange: (TextFieldValue) -> Unit,
+    value: TextFieldState,
     palette: DrawerPalette,
     hint: String,
     focusRequester: FocusRequester,
@@ -233,17 +233,17 @@ private fun RenameTextField(
     modifier: Modifier = Modifier,
 ) {
     BasicTextField(
-        value = value,
-        onValueChange = { if (it.text.length <= 30) onValueChange(it) },
+        state = value,
+        inputTransformation = InputTransformation.maxLengthReject(30),
         textStyle = palette.large,
         cursorBrush = SolidColor(palette.large.color),
-        singleLine = true,
+        lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions =
             KeyboardOptions(
                 capitalization = KeyboardCapitalization.Words,
                 imeAction = ImeAction.Done,
             ),
-        keyboardActions = KeyboardActions(onDone = { onDone() }),
+        onKeyboardAction = KeyboardActionHandler { onDone() },
         modifier =
             modifier
                 // The old EditText carried the vertical padding inside the
@@ -256,12 +256,13 @@ private fun RenameTextField(
                     bottom = dimensionResource(R.dimen.app_padding_vertical),
                 ).focusRequester(focusRequester)
                 .testTag("drawer.renameInput"),
-        decorationBox = { innerTextField ->
-            Box {
-                if (value.text.isEmpty()) Text(hint, style = palette.hint)
-                innerTextField()
-            }
-        },
+        decorator =
+            TextFieldDecorator { innerTextField ->
+                Box {
+                    if (value.text.isEmpty()) Text(hint, style = palette.hint)
+                    innerTextField()
+                }
+            },
     )
 }
 
