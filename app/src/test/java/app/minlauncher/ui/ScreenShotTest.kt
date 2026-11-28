@@ -1,7 +1,7 @@
 package app.minlauncher.ui
 
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario

@@ -1,7 +1,7 @@
 package app.minlauncher.ui.drawer
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import app.minlauncher.testing.TestMainActivity
 import app.minlauncher.ui.fakeApp
