@@ -20,14 +20,19 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldBuffer
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,7 +49,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.minlauncher.R
@@ -68,7 +72,9 @@ internal fun DrawerScreen(
     val keyboard = LocalSoftwareKeyboardController.current
     val searchFocus = remember { FocusRequester() }
     val textAlign = alignmentToTextAlign(state.appLabelAlignment)
-    var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
+    // rememberTextFieldState is saveable internally (TextFieldState.Saver), the
+    // state-based replacement of the old rememberSaveable(TextFieldValue.Saver).
+    val query = rememberTextFieldState()
     // Plain remember, not saveable: reset per composition so a restore is detectable (saveable reopens the hole).
     var userEditedQuery by remember { mutableStateOf(false) }
     val rows =
@@ -97,16 +103,13 @@ internal fun DrawerScreen(
         )
         DrawerSearchArea(
             query = query,
-            onQueryChange = {
-                query = it
-                userEditedQuery = true
-            },
+            onUserEdit = { userEditedQuery = true },
             canRename = state.canRename,
             palette = palette,
             textAlign = textAlign,
             searchHint = state.searchHint,
             focusRequester = searchFocus,
-            onSubmit = { submitQuery(query.text, filtered, callbacks) },
+            onSubmit = { submitQuery(query.text.toString(), filtered, callbacks) },
             onRenameHomeSlot = callbacks.onRenameHomeSlot,
             isLandscape = isLandscape,
         )
@@ -131,8 +134,8 @@ internal fun DrawerScreen(
 @Suppress("LongParameterList") // one flat slice of the search row's inputs
 @Composable
 private fun DrawerSearchArea(
-    query: TextFieldValue,
-    onQueryChange: (TextFieldValue) -> Unit,
+    query: TextFieldState,
+    onUserEdit: () -> Unit,
     canRename: Boolean,
     palette: DrawerPalette,
     textAlign: TextAlign,
@@ -152,7 +155,7 @@ private fun DrawerSearchArea(
     ) {
         SearchField(
             query = query,
-            onQueryChange = onQueryChange,
+            onUserEdit = onUserEdit,
             style = palette.large.copy(textAlign = textAlign),
             hint = searchHint,
             focusRequester = focusRequester,
@@ -182,7 +185,7 @@ private fun DrawerSearchArea(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                         ) {
-                            if (!onRenameHomeSlot(query.text.trim())) {
+                            if (!onRenameHomeSlot(query.text.toString().trim())) {
                                 focusRequester.requestFocus()
                                 keyboard?.show()
                             }
@@ -196,8 +199,8 @@ private fun DrawerSearchArea(
 @Suppress("LongParameterList") // plain wiring of the query field's inputs
 @Composable
 private fun SearchField(
-    query: TextFieldValue,
-    onQueryChange: (TextFieldValue) -> Unit,
+    query: TextFieldState,
+    onUserEdit: () -> Unit,
     style: TextStyle,
     hint: String,
     focusRequester: FocusRequester,
@@ -205,33 +208,54 @@ private fun SearchField(
     modifier: Modifier = Modifier,
 ) {
     BasicTextField(
-        value = query,
-        // maxLength 200, like the AppSearchText style the SearchView used.
-        onValueChange = { if (it.text.length <= 200) onQueryChange(it) },
+        state = query,
+        inputTransformation = SearchQueryTransformation(onUserEdit),
         textStyle = style,
         cursorBrush = SolidColor(Color.Transparent),
-        singleLine = true,
+        lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions =
             KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
-                autoCorrect = false,
+                autoCorrectEnabled = false,
                 imeAction = ImeAction.Search,
             ),
-        keyboardActions = KeyboardActions(onSearch = { onSubmit() }),
+        onKeyboardAction = KeyboardActionHandler { onSubmit() },
         modifier =
             modifier
                 .focusRequester(focusRequester)
                 .testTag("drawer.search"),
-        decorationBox = { innerTextField ->
-            Box {
-                if (query.text.isEmpty()) {
-                    // The old style set the hint to the same primary color.
-                    Text(hint, style = style)
+        decorator =
+            TextFieldDecorator { innerTextField ->
+                Box {
+                    if (query.text.isEmpty()) {
+                        // The old style set the hint to the same primary color.
+                        Text(hint, style = style)
+                    }
+                    innerTextField()
                 }
-                innerTextField()
-            }
-        },
+            },
     )
+}
+
+/**
+ * The search field's [InputTransformation]: caps the query at 200 chars like
+ * the AppSearchText style the old SearchView used (an overflowing edit is
+ * rejected whole), and flags surviving edits as user edits for the
+ * auto-launch gate. Only real IME input runs a transformation — a query
+ * restored by [rememberTextFieldState]'s saver or set programmatically via
+ * [TextFieldState.edit] does not — so a restored query alone never re-arms
+ * auto-launch.
+ */
+internal class SearchQueryTransformation(
+    private val onUserEdit: () -> Unit,
+) : InputTransformation {
+    override fun TextFieldBuffer.transformInput() {
+        if (length > 200) {
+            revertAllChanges()
+        } else {
+            onUserEdit()
+        }
+    }
 }
 
 @Composable
