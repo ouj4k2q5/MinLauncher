@@ -65,17 +65,24 @@ internal fun HomeScreen(
             Modifier
                 .fillMaxSize()
                 .homeBackgroundGestures(callbacks)
-                // TalkBack has no pointer gestures, so the old invisible 1dp lock
-                // view is replaced by this click action on the background. The
-                // callback is the same one the touch double tap uses (and is
-                // gated on lock mode in HomeEntry).
                 .testTag("home.root")
-                .semantics {
-                    onClick(label = lockActionLabel) {
-                        callbacks.onBackgroundDoubleTap()
-                        true
-                    }
-                },
+                // TalkBack has no pointer gestures, so the old invisible 1dp lock
+                // view is replaced by this click action on the background — but
+                // only while lock mode is on: otherwise TalkBack would offer an
+                // action that silently no-ops. The callback itself is also
+                // gated on lock mode in HomeEntry.
+                .then(
+                    if (state.lockModeOn) {
+                        Modifier.semantics {
+                            onClick(label = lockActionLabel) {
+                                callbacks.onBackgroundDoubleTap()
+                                true
+                            }
+                        }
+                    } else {
+                        Modifier
+                    },
+                ),
         ) {
             if (state.dateTimeVisibility != Constants.DateTime.OFF) {
                 HomeDateTime(state, palette, clock, callbacks, isLandscape)
