@@ -1,0 +1,1 @@
+The UI is now built with Jetpack Compose, Material 3 Expressive, and a Navigation 3 architecture. This release also fixes several existing bugs. Permissions are unchanged, and the app remains fully offline.
