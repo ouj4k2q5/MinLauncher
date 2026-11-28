@@ -26,6 +26,7 @@ internal fun HomeScreenHost(
                 showFirstRunTips = viewModel.showFirstRunTips,
                 showSetDefaultLauncher = viewModel.showSetDefaultLauncher,
                 screenTime = viewModel.screenTimeText,
+                lockModeOn = viewModel.lockModeOn,
             ),
         colors = colors,
         clock = HomeClockSource.clock,

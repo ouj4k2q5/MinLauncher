@@ -125,6 +125,29 @@ class LockRequestTest {
         }
     }
 
+    @Test
+    fun `the TalkBack lock action is absent from the background when lock mode is off`() {
+        launchLauncher {
+            firstOpen = false
+            firstSettingsOpen = false
+            homeAppsNum = 0
+            lockModeOn = false
+        }.use {
+            composeRule.waitForIdle()
+
+            // TalkBack must not offer a "lock screen" action that silently
+            // no-ops while lock mode is off, so the background exposes no
+            // click action at all in that state.
+            val exposesLockAction =
+                composeRule
+                    .onNodeWithTag("home.root")
+                    .fetchSemanticsNode()
+                    .config
+                    .contains(SemanticsActions.OnClick)
+            assertFalse("TalkBack lock action must not be exposed while lock mode is off", exposesLockAction)
+        }
+    }
+
     /** Every recorded broadcast carrying the lock action. */
     private fun sentLockBroadcasts(): List<Intent> =
         shadowOf(ApplicationProvider.getApplicationContext<Application>())

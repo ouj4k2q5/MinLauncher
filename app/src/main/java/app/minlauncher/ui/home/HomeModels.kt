@@ -49,6 +49,8 @@ data class HomeUiState(
     val showSetDefaultLauncher: Boolean,
     /** The screen-time line; null hides it. */
     val screenTime: String?,
+    /** When false, the TalkBack lock action stays off the background. */
+    val lockModeOn: Boolean,
 )
 
 /**

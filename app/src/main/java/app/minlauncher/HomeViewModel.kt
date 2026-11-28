@@ -49,6 +49,7 @@ class HomeViewModel(
     var showFirstRunTips by mutableStateOf(false)
     var showSetDefaultLauncher by mutableStateOf(false)
     var screenTimeText by mutableStateOf<String?>(null)
+    var lockModeOn by mutableStateOf(false)
 
     fun isMinLauncherDefault() = repository.isMinLauncherDefault()
 

@@ -196,6 +196,7 @@ private fun populateHomeScreen(
 ) {
     populateDateTime(prefs, viewModel)
     populateScreenTime(context, prefs, viewModel)
+    viewModel.lockModeOn = prefs.lockModeOn
     viewModel.slots =
         (1..prefs.homeAppsNum).map { location ->
             HomeSlotState(
