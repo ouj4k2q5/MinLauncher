@@ -37,7 +37,7 @@ internal fun rememberPullDownExit(onExitDrawer: () -> Unit): NestedScrollConnect
                 available: Offset,
                 source: NestedScrollSource,
             ): Offset {
-                if (source == NestedScrollSource.Drag && available.y > 10f) exitDrawer()
+                if (source == NestedScrollSource.UserInput && available.y > 10f) exitDrawer()
                 return Offset.Zero
             }
         }
