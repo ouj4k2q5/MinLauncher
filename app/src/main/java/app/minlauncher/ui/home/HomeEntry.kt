@@ -77,7 +77,6 @@ internal fun HomeEntry(
                     initializer { HomeViewModel(application, repository) }
                 },
         )
-    val colors = remember(activity) { activity.resolveHomeColors() }
     val view = LocalView.current
 
     // Runs once per entry composition. Deliberately synchronous: the old
@@ -109,7 +108,7 @@ internal fun HomeEntry(
         remember(viewModel, prefs, backStack, view) {
             createHomeCallbacks(context, prefs, viewModel, backStack, view)
         }
-    HomeScreenHost(viewModel, colors, callbacks)
+    HomeScreenHost(viewModel, callbacks)
 }
 
 private fun initializeHome(

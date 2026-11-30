@@ -5,7 +5,9 @@ import android.view.Gravity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -47,11 +51,10 @@ import java.time.Clock
 @Composable
 internal fun HomeScreen(
     state: HomeUiState,
-    colors: HomeColors,
     clock: Clock,
     callbacks: HomeCallbacks,
 ) {
-    val palette = homePalette(colors)
+    val palette = homePalette()
     val lockActionLabel = stringResource(R.string.lock_screen_action)
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     // Outer node is the background target for the on-device gesture tests; the
@@ -234,9 +237,10 @@ private fun BoxScope.HomeAppSlots(
 
 /**
  * One home-app slot: the custom gesture detector (tap, long press, fling)
- * plus semantics for TalkBack, since the detector itself exposes none. The
- * pressed flag drives the text color like the old isPressed handling, and
- * an unset slot shows the "App" hint at the old hint color.
+ * plus semantics for TalkBack, since the detector itself exposes none. A
+ * press feeds the interaction source so the M3 ripple plays (the old
+ * pressed text color is gone with the XML palette), and an unset slot
+ * shows the "App" hint at the onSurfaceVariant color.
  *
  * The old TextViews were focusable, so a d-pad/keyboard could focus a slot
  * and launch it with center/Enter; [focusable] plus [onKeyEvent] restore
@@ -249,20 +253,26 @@ private fun HomeSlotText(
     palette: HomePalette,
     callbacks: HomeCallbacks,
 ) {
-    var pressed by remember(slot.index) { mutableStateOf(false) }
+    val interactionSource = remember(slot.index) { MutableInteractionSource() }
+    var currentPress by remember(slot.index) { mutableStateOf<PressInteraction.Press?>(null) }
     val unset = slot.label.isEmpty()
     Text(
         text = if (unset) stringResource(R.string.app) else slot.label,
-        style =
-            when {
-                unset -> palette.slotHint
-                pressed -> palette.slotPressed
-                else -> palette.slot
-            },
+        style = if (unset) palette.slotHint else palette.slot,
         modifier =
             Modifier
-                .homeSlotGestures(slot.index, callbacks) { pressed = it }
-                .padding(vertical = dimensionResource(R.dimen.home_app_padding_vertical))
+                .indication(interactionSource, ripple())
+                .homeSlotGestures(slot.index, callbacks) { pressed ->
+                    if (pressed) {
+                        PressInteraction.Press(Offset.Zero).also {
+                            currentPress = it
+                            interactionSource.tryEmit(it)
+                        }
+                    } else {
+                        currentPress?.let { interactionSource.tryEmit(PressInteraction.Release(it)) }
+                        currentPress = null
+                    }
+                }.padding(vertical = dimensionResource(R.dimen.home_app_padding_vertical))
                 .focusable()
                 .onKeyEvent { event ->
                     if (event.type == KeyEventType.KeyUp && event.key.isSlotActivationKey()) {
