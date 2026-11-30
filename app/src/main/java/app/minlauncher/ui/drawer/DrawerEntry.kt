@@ -65,7 +65,6 @@ internal fun DrawerEntry(
                     initializer { DrawerViewModel(application, repository) }
                 },
         )
-    val colors = remember(activity) { activity.resolveDrawerColors() }
     val state = remember { DrawerEntryState() }
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -91,7 +90,6 @@ internal fun DrawerEntry(
 
     val callbacks = remember(deps) { createDrawerCallbacks(deps) }
     DrawerScreenHost(
-        colors = colors,
         callbacks = callbacks,
         apps = state.combinedList,
         flag = key.flag,
