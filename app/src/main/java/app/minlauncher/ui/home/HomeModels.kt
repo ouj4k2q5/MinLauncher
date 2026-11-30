@@ -1,21 +1,6 @@
 package app.minlauncher.ui.home
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.text.font.FontFamily
-
-/**
- * Theme attributes resolved once by HomeEntry from the activity theme, so
- * the day/night variant is the one the displayed screen uses, and the
- * bold-font overlay MainActivity applies on top of AppTheme is included via
- * [fontFamily] (the old TextLarge style read the same attribute).
- */
-@Immutable
-data class HomeColors(
-    val primaryColor: Int,
-    val primaryColorTrans80: Int,
-    val textShadow: Int,
-    val fontFamily: FontFamily,
-)
 
 /**
  * One home-app slot. [index] is the 1-based slot number (it doubles as
