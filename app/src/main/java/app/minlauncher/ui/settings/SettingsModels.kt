@@ -13,24 +13,6 @@ enum class SettingsPicker {
     TEXT_SIZE,
 }
 
-/**
- * Theme attributes resolved once by SettingsEntry from the activity theme (so the
- * day/night variant is the one the activity is currently using). Compose must
- * not hardcode the palette or extend MinLauncherTheme's M3 color scheme with it.
- */
-@Suppress("LongParameterList") // a palette bag; splitting it would only move the count
-@Immutable
-data class SettingsColors(
-    val primaryColor: Int,
-    val shadeDark: Int,
-    val colorTrans50: Int,
-    val inverse: Int,
-    val inverseTrans80: Int,
-    val inverseTrans90: Int,
-    val dialogShade: Int,
-    val textShadow: Int,
-)
-
 /** Everything the settings screen renders. Derived in SettingsEntry, not imperative populate calls. */
 @Suppress("LongParameterList") // one flat snapshot of the screen's inputs
 @Immutable

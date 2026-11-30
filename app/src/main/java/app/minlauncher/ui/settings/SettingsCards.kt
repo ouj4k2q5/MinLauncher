@@ -16,11 +16,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -36,7 +36,7 @@ internal fun AppInfoCard(
     callbacks: SettingsCallbacks,
     controller: SettingsPickerController,
 ) {
-    SettingsCard(Modifier, palette) {
+    SettingsCard(Modifier) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -67,7 +67,7 @@ internal fun AppInfoCard(
                 Icon(
                     painter = painterResource(R.drawable.ic_info),
                     contentDescription = stringResource(R.string.app_info),
-                    tint = Color(palette.colors.primaryColor),
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.size(22.dp),
                 )
             }
@@ -101,7 +101,7 @@ internal fun HomeScreenCard(
     callbacks: SettingsCallbacks,
     controller: SettingsPickerController,
 ) {
-    SettingsCard(Modifier, palette) {
+    SettingsCard(Modifier) {
         SectionTitle(stringResource(R.string.home_screen), palette)
         AppsNumRow(state.homeAppsNum, palette, callbacks, controller, Modifier.padding(top = 12.dp))
         DateTimeRow(state.dateTimeVisibility, palette, callbacks, controller, Modifier.padding(top = 12.dp))
@@ -280,7 +280,7 @@ private fun AlignmentPicker(
                 .padding(end = 16.dp)
                 .width(0.5.dp)
                 .height(20.dp)
-                .background(Color(palette.colors.colorTrans50)),
+                .background(MaterialTheme.colorScheme.outlineVariant),
         )
         PlainPickerOption(
             text = stringResource(R.string.left),
@@ -323,7 +323,7 @@ internal fun AppearanceCard(
     controller: SettingsPickerController,
     systemThemeOption: SystemThemeOption,
 ) {
-    SettingsCard(Modifier, palette) {
+    SettingsCard(Modifier) {
         SectionTitle(stringResource(R.string.appearance), palette)
         AppearanceToggleRows(state, palette, callbacks, controller)
         if (state.showThemeRow) {
@@ -463,7 +463,7 @@ internal fun GesturesCard(
     callbacks: SettingsCallbacks,
     controller: SettingsPickerController,
 ) {
-    SettingsCard(Modifier, palette) {
+    SettingsCard(Modifier) {
         SectionTitle(stringResource(R.string.gestures), palette)
         ActionRow(
             content =
@@ -480,7 +480,7 @@ internal fun GesturesCard(
             modifier = Modifier.padding(top = 12.dp),
             style =
                 ActionRowStyle(
-                    valueColor = swipeValueColor(state.swipeLeftEnabled, palette),
+                    valueColor = swipeValueColor(state.swipeLeftEnabled),
                     onLongClick = { callbacks.onSwipeAppLongPress(true) },
                 ),
         )
@@ -499,7 +499,7 @@ internal fun GesturesCard(
             modifier = Modifier.padding(top = 12.dp),
             style =
                 ActionRowStyle(
-                    valueColor = swipeValueColor(state.swipeRightEnabled, palette),
+                    valueColor = swipeValueColor(state.swipeRightEnabled),
                     onLongClick = { callbacks.onSwipeAppLongPress(false) },
                 ),
         )

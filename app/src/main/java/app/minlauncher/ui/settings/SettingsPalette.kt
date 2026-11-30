@@ -2,16 +2,11 @@ package app.minlauncher.ui.settings
 
 import android.view.Gravity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import app.minlauncher.R
 import app.minlauncher.data.Constants
 
@@ -22,28 +17,28 @@ internal data class SettingsTextStyles(
 )
 
 internal data class SettingsPalette(
-    val colors: SettingsColors,
     val text: SettingsTextStyles,
 )
 
-/** M3 defaults are accepted; only the sizes from dimens and the XML text shadow are applied. */
+/**
+ * The settings screen's text styles, mapped onto the Material 3 type roles
+ * and color scheme: card/section titles headlineMedium, rows bodyLarge
+ * (bold variant for values), all in the scheme's onBackground. Surfaces are
+ * read from [MaterialTheme.colorScheme] at their use sites: the screen root
+ * is surfaceContainer, cards surfaceContainerHigh and inline pickers /
+ * dialogs surfaceContainerHighest, with outlineVariant borders. The former
+ * XML palette (text shadow, sans-serif-light, density-bucketed sizes and
+ * the inverse gradient) was dropped in the Material 3 migration.
+ */
 @Composable
-internal fun settingsPalette(colors: SettingsColors): SettingsPalette {
-    val density = LocalDensity.current
-    val largeSize = with(density) { dimensionResource(R.dimen.text_large).toSp() }.value.sp
-    val smallSize = with(density) { dimensionResource(R.dimen.text_small).toSp() }.value.sp
-    val shadow =
-        Shadow(
-            color = Color(colors.textShadow),
-            offset = Offset(0f, 2f),
-            blurRadius = 4f,
-        )
-    val small = TextStyle(fontSize = smallSize, color = Color(colors.primaryColor), shadow = shadow)
+internal fun settingsPalette(): SettingsPalette {
+    val typography = MaterialTheme.typography
+    val colorScheme = MaterialTheme.colorScheme
+    val small = typography.bodyLarge.copy(color = colorScheme.onBackground)
     return SettingsPalette(
-        colors = colors,
         text =
             SettingsTextStyles(
-                large = TextStyle(fontSize = largeSize, color = Color(colors.primaryColor), shadow = shadow),
+                large = typography.headlineMedium.copy(color = colorScheme.onBackground),
                 small = small,
                 smallBold = small.copy(fontWeight = FontWeight.Bold),
             ),

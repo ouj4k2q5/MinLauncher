@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -36,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -52,11 +52,10 @@ private val DialogShape = RoundedCornerShape(24.dp)
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
-    colors: SettingsColors,
     callbacks: SettingsCallbacks,
 ) {
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val palette = settingsPalette(colors)
+    val palette = settingsPalette()
 
     var picker by rememberSaveable { mutableStateOf(SettingsPicker.NONE) }
     var systemThemeRevealed by rememberSaveable { mutableStateOf(false) }
@@ -154,7 +153,7 @@ private fun AccessibilityOverlay(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Color(palette.colors.dialogShade))
+                .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.5f))
                 .clickable(interactionSource = interactionSource, indication = null) {},
     ) {
         AccessibilityPanel(state, palette, callbacks)
@@ -175,19 +174,17 @@ private fun BoxScope.AccessibilityPanel(
                 .padding(20.dp)
                 .shadow(8.dp, DialogShape)
                 .clip(DialogShape)
-                .background(Color(palette.colors.inverseTrans90))
-                .border(0.8.dp, Color(palette.colors.colorTrans50), DialogShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .border(0.8.dp, MaterialTheme.colorScheme.outlineVariant, DialogShape)
                 .padding(20.dp),
     ) {
         Text(
             text = stringResource(R.string.gestures),
             style = palette.text.large,
-            color = Color(palette.colors.primaryColor),
         )
         Text(
             text = stringResource(R.string.accessibility_disclosure),
             style = palette.text.small,
-            color = Color(palette.colors.primaryColor),
             modifier = Modifier.padding(top = 16.dp),
         )
         Row(
