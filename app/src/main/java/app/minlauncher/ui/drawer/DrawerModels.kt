@@ -5,29 +5,8 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import app.minlauncher.data.AppModel
-
-/**
- * Theme attributes resolved once by DrawerEntry from the activity theme (so
- * the day/night variant is the one the activity is currently using). Compose
- * must not hardcode the palette or extend MinLauncherTheme's M3 color scheme
- * with it.
- */
-@Immutable
-data class DrawerColors(
-    val primaryColor: Int,
-    val shadeDark: Int,
-    val colorTrans50: Int,
-    val primaryColorTrans80: Int,
-    val textShadow: Int,
-    /**
-     * The theme's `mainFontFamily` (already overlaid by MainActivity when the
-     * bold-font pref is on); the old TextLarge / AppSearchText styles used it.
-     */
-    val fontFamily: FontFamily,
-)
 
 /**
  * The combined list already includes the Private Space header (and its apps
@@ -98,8 +77,6 @@ internal data class DrawerMenuAction(
 internal class DrawerRowState(
     val flag: Int,
     val palette: DrawerPalette,
-    val shadeDark: Int,
-    val primaryColorTrans80: Int,
     val textAlign: TextAlign,
     val callbacks: DrawerCallbacks,
 ) {

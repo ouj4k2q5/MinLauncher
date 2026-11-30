@@ -5,7 +5,7 @@ import app.minlauncher.data.AppModel
 
 /**
  * The app drawer's host: adapts the drawer's entry-held state and the
- * resolved colors/callbacks into [DrawerScreen]. Moved out of the old fragment
+ * callbacks into [DrawerScreen]. Moved out of the old fragment
  * (Stage 1 of the fragment removal).
  *
  * State is deliberately not hoisted: the drawer is a transient screen that is
@@ -15,7 +15,6 @@ import app.minlauncher.data.AppModel
 @Suppress("LongParameterList") // one flat slice of the host's inputs, mirroring DrawerUiState
 @Composable
 internal fun DrawerScreenHost(
-    colors: DrawerColors,
     callbacks: DrawerCallbacks,
     apps: List<AppModel>,
     flag: Int,
@@ -36,7 +35,6 @@ internal fun DrawerScreenHost(
                 autoShowKeyboard = autoShowKeyboard,
                 showKeyboardSignal = showKeyboardSignal,
             ),
-        colors = colors,
         callbacks = callbacks,
     )
 }

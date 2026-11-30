@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -63,10 +64,9 @@ import app.minlauncher.helper.isEinkDisplay
 @Composable
 internal fun DrawerScreen(
     state: DrawerUiState,
-    colors: DrawerColors,
     callbacks: DrawerCallbacks,
 ) {
-    val palette = drawerPalette(colors)
+    val palette = drawerPalette()
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val listState = rememberLazyListState()
     val keyboard = LocalSoftwareKeyboardController.current
@@ -79,7 +79,7 @@ internal fun DrawerScreen(
     var userEditedQuery by remember { mutableStateOf(false) }
     val rows =
         remember {
-            DrawerRowState(state.flag, palette, colors.shadeDark, colors.primaryColorTrans80, textAlign, callbacks)
+            DrawerRowState(state.flag, palette, textAlign, callbacks)
         }
 
     val filtered = remember(state.apps, query.text) { filterApps(state.apps, query.text) }
@@ -92,7 +92,7 @@ internal fun DrawerScreen(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Color(colors.shadeDark))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
                 .nestedScroll(rememberPullDownExit(callbacks.onExitDrawer)),
     ) {
         Spacer(Modifier.height(24.dp))

@@ -5,8 +5,6 @@ import android.content.pm.LauncherApps
 import android.os.UserHandle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,19 +20,17 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.maxLengthReject
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -60,27 +56,19 @@ internal fun TitleRow(
     rows: DrawerRowState,
     onOpenMenu: () -> Unit,
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
     Box(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .combinedClickable(
-                    // The old rows had no background, hence no ripple.
-                    interactionSource = interactionSource,
-                    indication = null,
+                    // Default indication: the M3 ripple the drawer's surface plays on press.
                     onClick = { rows.callbacks.onAppClick(app) },
                     onLongClick = onOpenMenu,
                 ),
     ) {
         Text(
             text = app.appLabel + if (app.isNew) " ✦" else "",
-            style =
-                rows.palette.large.copy(
-                    textAlign = rows.textAlign,
-                    color = if (pressed) Color(rows.primaryColorTrans80) else rows.palette.large.color,
-                ),
+            style = rows.palette.large.copy(textAlign = rows.textAlign),
             maxLines = 1,
             overflow = TextOverflow.Clip,
             modifier =
@@ -269,16 +257,14 @@ private fun RenameTextField(
 /** The Private Space section header: tap toggles the lock, long-press opens its settings. */
 @Composable
 internal fun PrivateSpaceHeaderRow(rows: DrawerRowState) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val baseColor = if (pressed) Color(rows.primaryColorTrans80) else rows.palette.large.color
     Text(
         text = stringResource(R.string.private_space),
         style =
             rows.palette.large.copy(
                 textAlign = rows.textAlign,
-                // The old TextView applied alpha=0.8 on top of the pressed/normal selector color.
-                color = baseColor.copy(alpha = baseColor.alpha * 0.8f),
+                // The old TextView drew this row at alpha=0.8; onSurfaceVariant
+                // is the Material 3 dimmed role.
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
         maxLines = 1,
         overflow = TextOverflow.Clip,
@@ -286,8 +272,6 @@ internal fun PrivateSpaceHeaderRow(rows: DrawerRowState) {
             Modifier
                 .fillMaxWidth()
                 .combinedClickable(
-                    interactionSource = interactionSource,
-                    indication = null,
                     onClick = rows.callbacks.onPrivateSpaceToggle,
                     onLongClick = rows.callbacks.onPrivateSpaceSettings,
                 ).padding(horizontal = 20.dp, vertical = dimensionResource(R.dimen.app_padding_vertical))
