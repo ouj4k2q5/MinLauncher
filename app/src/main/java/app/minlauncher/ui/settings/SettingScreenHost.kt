@@ -7,14 +7,13 @@ import app.minlauncher.SettingsViewModel
 
 /**
  * The settings screen's host: adapts the [SettingsViewModel] state and the
- * resolved colors/callbacks into [SettingsScreen]. The app theme comes from the
+ * callbacks into [SettingsScreen]. The app theme comes from the
  * single [app.minlauncher.ui.AppRoot] wrapper (Stage 2), so this host no longer
  * wraps its content in [app.minlauncher.ui.theme.MinLauncherTheme].
  */
 @Composable
 internal fun SettingsScreenHost(
     viewModel: SettingsViewModel,
-    colors: SettingsColors,
     callbacks: SettingsCallbacks,
 ) {
     val homeAppsNum by viewModel.homeAppsNum.collectAsStateWithLifecycle()
@@ -55,7 +54,6 @@ internal fun SettingsScreenHost(
                 accessibilityServiceEnabled = viewModel.accessibilityServiceEnabled,
                 accessibilityOverlayVisible = viewModel.accessibilityOverlayVisible,
             ),
-        colors = colors,
         callbacks = callbacks,
     )
 }

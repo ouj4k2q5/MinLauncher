@@ -14,13 +14,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
@@ -33,7 +33,6 @@ private val PickerShape = RoundedCornerShape(10.dp)
 @Composable
 internal fun SettingsCard(
     modifier: Modifier,
-    palette: SettingsPalette,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -42,8 +41,8 @@ internal fun SettingsCard(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp)
                 .clip(CardShape)
-                .background(Color(palette.colors.shadeDark), CardShape)
-                .border(0.5.dp, Color(palette.colors.colorTrans50), CardShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, CardShape)
+                .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, CardShape)
                 .padding(horizontal = 12.dp, vertical = 16.dp),
         content = content,
     )
@@ -57,7 +56,6 @@ internal fun SectionTitle(
     Text(
         text = text,
         style = palette.text.large,
-        color = Color(palette.colors.primaryColor),
         modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp),
     )
 }
@@ -82,13 +80,12 @@ internal fun ActionRow(
         Text(
             text = content.label,
             style = palette.text.small,
-            color = Color(palette.colors.primaryColor),
             modifier = Modifier.weight(1f).padding(start = 8.dp),
         )
         Text(
             text = content.value,
             style = palette.text.smallBold,
-            color = style.valueColor ?: Color(palette.colors.primaryColor),
+            color = style.valueColor ?: Color.Unspecified,
             maxLines = 1,
             modifier = Modifier.padding(start = 24.dp, end = 4.dp),
         )
@@ -118,41 +115,30 @@ internal fun PickerRow(
             Text(
                 text = spec.content.label,
                 style = palette.text.small,
-                color = Color(palette.colors.primaryColor),
                 modifier = Modifier.weight(1f).padding(start = 8.dp),
             )
             Text(
                 text = spec.content.value,
                 style = palette.text.smallBold,
-                color = Color(palette.colors.primaryColor),
                 modifier = Modifier.padding(start = 24.dp, end = 4.dp),
             )
         }
         if (controller.current == spec.target) {
-            PickerSurface(palette, pickerContent)
+            PickerSurface(pickerContent)
         }
     }
 }
 
-/** Inline picker: rounded surface with the XML's top-to-bottom inverse gradient. */
+/** Inline picker: rounded elevated surface one container step above the card. */
 @Composable
-private fun BoxScope.PickerSurface(
-    palette: SettingsPalette,
-    content: @Composable BoxScope.() -> Unit,
-) {
+private fun BoxScope.PickerSurface(content: @Composable BoxScope.() -> Unit) {
     Box(
         modifier =
             Modifier
                 .matchParentSize()
                 .shadow(8.dp, PickerShape)
                 .clip(PickerShape)
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color(palette.colors.inverse),
-                        0.5f to Color(palette.colors.inverse),
-                        1f to Color(palette.colors.inverseTrans80),
-                    ),
-                ),
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
         content = content,
     )
 }
@@ -197,7 +183,5 @@ internal fun PlainPickerOption(
 }
 
 @Composable
-internal fun swipeValueColor(
-    enabled: Boolean,
-    palette: SettingsPalette,
-): Color = Color(if (enabled) palette.colors.primaryColor else palette.colors.colorTrans50)
+internal fun swipeValueColor(enabled: Boolean): Color =
+    if (enabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant

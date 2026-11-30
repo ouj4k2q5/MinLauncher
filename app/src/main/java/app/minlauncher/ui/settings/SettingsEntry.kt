@@ -6,11 +6,11 @@ import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -35,9 +35,9 @@ import app.minlauncher.ui.nav.MinLauncherNavKey
  * onViewCreated window/dialog work as an effect, and the navigation callbacks
  * as back-stack lambdas.
  *
- * The host is wrapped in the old `ComposeView`'s [resolveSettingsColors]
- * `shadeDark` background: [SettingsScreen] has no background of its own, and
- * the old screen painted this at the View level.
+ * The root paints the Material 3 surfaceContainer background:
+ * [SettingsScreen] has no background of its own, and the old screen painted
+ * this at the View level.
  */
 @Composable
 internal fun SettingsEntry(
@@ -55,7 +55,6 @@ internal fun SettingsEntry(
                     initializer { SettingsViewModel(application, repository) }
                 },
         )
-    val colors = remember(activity) { activity.resolveSettingsColors() }
 
     // Composition-time initialization is deliberately synchronous: the old
     // fragment set these values in onCreateView, before the first draw. A
@@ -82,9 +81,9 @@ internal fun SettingsEntry(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(colors.shadeDark)),
+            .background(MaterialTheme.colorScheme.surfaceContainer),
     ) {
-        SettingsScreenHost(viewModel, colors, callbacks)
+        SettingsScreenHost(viewModel, callbacks)
     }
 }
 
