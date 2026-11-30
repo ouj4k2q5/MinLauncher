@@ -163,7 +163,6 @@ class LauncherRepositoryTest {
         assertEquals(4, repository.homeAppsNum.value)
         assertEquals(true, repository.screenTimeEnabled.value)
         assertEquals(1.0f, repository.textSizeScale.value)
-        assertEquals(false, repository.boldFont.value)
         assertEquals(false, repository.solidWallpaper.value)
         assertEquals(Gravity.START, repository.appLabelAlignment.value)
         assertEquals(false, repository.homeBottomAlignment.value)

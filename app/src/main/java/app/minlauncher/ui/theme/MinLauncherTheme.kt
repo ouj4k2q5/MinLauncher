@@ -14,11 +14,13 @@ import androidx.compose.runtime.Composable
  * Deliberately plain: the light scheme is [expressiveLightColorScheme] and the
  * dark scheme stays the Material3 [darkColorScheme] default, because 1.5.0 ships
  * no dark expressive variant and the plan calls only for the light one. Motion
- * uses [MaterialExpressiveTheme]'s default expressive scheme (no override). The
- * app's black/white XML palette is not mirrored into Compose (user decision,
- * 2026-11-23); when screens migrate (8a+) they can accept the defaults or
- * customize specific slots, referencing colors from colors.xml rather than
- * duplicating hex values here.
+ * uses [MaterialExpressiveTheme]'s default expressive scheme (no override).
+ *
+ * Every screen reads its palette from the MaterialTheme colorScheme and
+ * typography (the former black/white XML palette was dropped in the Material 3
+ * migration); the only attrs.xml survivors are primaryColor (theme-drift
+ * detection in MainActivity) and primaryInverseColor (the solid wallpaper
+ * painted by AppRoot).
  *
  * [appTheme] uses the same `AppCompatDelegate.MODE_NIGHT_*` values that
  * `Prefs.appTheme` stores and `MainActivity` hands to
@@ -30,8 +32,6 @@ import androidx.compose.runtime.Composable
  * state read, so the theme recomposes when the system uiMode flips. That
  * matters because the manifest handles `uiMode` config changes without
  * recreating the activity.
- *
- * No screen is Compose yet; Stage 8a is the first consumer.
  */
 @Composable
 fun MinLauncherTheme(

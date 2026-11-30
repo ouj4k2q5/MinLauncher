@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
-import android.graphics.Color
 import android.os.Build
 import android.os.UserHandle
 import android.os.UserManager
@@ -159,10 +158,6 @@ fun getDefaultLauncherPackage(context: Context): String {
     } else {
         "android"
     }
-}
-
-fun View.applySolidWallpaper(enabled: Boolean) {
-    setBackgroundColor(if (enabled) context.getColorFromAttr(R.attr.primaryInverseColor) else Color.TRANSPARENT)
 }
 
 fun openAppInfo(

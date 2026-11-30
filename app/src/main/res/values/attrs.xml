@@ -1,45 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Still resolved from the activity theme: MainActivity.checkTheme detects
+         theme drift via primaryColor, and AppRoot paints the solid wallpaper
+         with primaryInverseColor. Everything else the Compose migration
+         replaced with MaterialTheme colorScheme/typography. -->
     <attr name="primaryColor" format="color" />
     <attr name="primaryInverseColor" format="color" />
-    <attr name="primaryTextShadowColor" format="color" />
-    <attr name="primaryColorTrans50" format="color" />
-    <attr name="primaryColorTrans80" format="color" />
-    <attr name="primaryColorInverseTrans90" format="color" />
-    <attr name="primaryColorInverseTrans80" format="color" />
-    <attr name="primaryColorInverseTrans50" format="color" />
-    <attr name="primaryShadeColor" format="color" />
-    <attr name="dialogShadeColor" format="color" />
-    <attr name="primaryShadeDarkColor" format="color" />
-    <attr name="mainFontFamily" format="string" />
-
-    <!-- Resolved once by SettingsEntry for the Compose settings palette. -->
-    <declare-styleable name="SettingsColors">
-        <attr name="primaryColor" />
-        <attr name="primaryShadeDarkColor" />
-        <attr name="primaryColorTrans50" />
-        <attr name="primaryInverseColor" />
-        <attr name="primaryColorInverseTrans80" />
-        <attr name="primaryColorInverseTrans90" />
-        <attr name="dialogShadeColor" />
-        <attr name="primaryTextShadowColor" />
-    </declare-styleable>
-
-    <!-- Resolved once by HomeEntry for the Compose home-screen palette. -->
-    <declare-styleable name="HomeColors">
-        <attr name="primaryColor" />
-        <attr name="primaryColorTrans80" />
-        <attr name="primaryTextShadowColor" />
-        <attr name="mainFontFamily" />
-    </declare-styleable>
-
-    <!-- Resolved once by DrawerEntry for the Compose drawer palette. -->
-    <declare-styleable name="DrawerColors">
-        <attr name="primaryColor" />
-        <attr name="primaryShadeDarkColor" />
-        <attr name="primaryColorTrans50" />
-        <attr name="primaryColorTrans80" />
-        <attr name="primaryTextShadowColor" />
-        <attr name="mainFontFamily" />
-    </declare-styleable>
 </resources>

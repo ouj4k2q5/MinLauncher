@@ -144,7 +144,6 @@ private fun createSettingsCallbacks(
         onToggleSolidWallpaper = { toggleSolidWallpaper(prefs) },
         onLongPressSolidWallpaper = { removeWallpaper(activity, prefs, viewModel) },
         onSelectTheme = { updateTheme(activity, prefs, viewModel, it) },
-        onToggleBoldFont = { toggleBoldFont(activity, prefs) },
         onAdjustTextSize = { adjustTextSizePreview(context, prefs, viewModel, it) },
         // Keep the nullable-activity contract: a late callback with no host
         // activity still commits the scale and clears the pending preview.

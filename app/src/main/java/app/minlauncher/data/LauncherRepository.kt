@@ -84,9 +84,6 @@ class LauncherRepository(
     private val _textSizeScale = MutableStateFlow(prefs.textSizeScale)
     val textSizeScale: StateFlow<Float> = _textSizeScale.asStateFlow()
 
-    private val _boldFont = MutableStateFlow(prefs.boldFont)
-    val boldFont: StateFlow<Boolean> = _boldFont.asStateFlow()
-
     private val _solidWallpaper = MutableStateFlow(prefs.solidWallpaper)
     val solidWallpaper: StateFlow<Boolean> = _solidWallpaper.asStateFlow()
 
@@ -161,7 +158,6 @@ class LauncherRepository(
             _homeAppsNum.value = prefs.homeAppsNum
             _screenTimeEnabled.value = prefs.screenTimeEnabled
             _textSizeScale.value = prefs.textSizeScale
-            _boldFont.value = prefs.boldFont
             _solidWallpaper.value = prefs.solidWallpaper
             _appLabelAlignment.value = prefs.appLabelAlignment
             _homeBottomAlignment.value = prefs.homeBottomAlignment

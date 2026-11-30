@@ -76,7 +76,6 @@ class Prefs(
         private val HIDDEN_APPS_UPDATED = booleanPreferencesKey("HIDDEN_APPS_UPDATED")
         private val APP_THEME = intPreferencesKey("APP_THEME")
         private val TEXT_SIZE_SCALE = floatPreferencesKey("TEXT_SIZE_SCALE")
-        private val BOLD_FONT = booleanPreferencesKey("BOLD_FONT")
         private val HIDE_SET_DEFAULT_LAUNCHER = booleanPreferencesKey("HIDE_SET_DEFAULT_LAUNCHER")
         private val SCREEN_TIME_LAST_UPDATED = longPreferencesKey("SCREEN_TIME_LAST_UPDATED")
         private val SCREEN_TIME_ENABLED = booleanPreferencesKey("SCREEN_TIME_ENABLED")
@@ -221,10 +220,6 @@ class Prefs(
     var textSizeScale: Float
         get() = store[TEXT_SIZE_SCALE] ?: 1.0f
         set(value) = store.set(TEXT_SIZE_SCALE, value)
-
-    var boldFont: Boolean
-        get() = store[BOLD_FONT] ?: false
-        set(value) = store.set(BOLD_FONT, value)
 
     var hideSetDefaultLauncher: Boolean
         get() = store[HIDE_SET_DEFAULT_LAUNCHER] ?: false

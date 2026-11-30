@@ -49,7 +49,6 @@
     <string name="info">情報</string>
     <string name="delete">アンインストール</string>
     <string name="text_size">文字サイズ</string>
-    <string name="bold_font">太字フォント</string>
     <string name="long_press_to_select_app">長押ししてアプリを選択してください</string>
     <string name="unable_to_open_app">アプリを開けません</string>
     <string name="unable_to_open_app_info">アプリ情報を開けません</string>
