@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The two theme attrs still resolved from the activity theme (theme
-         drift detection and the solid wallpaper). The translucent variants
-         went away with the Compose Material 3 migration. -->
+    <!-- The one theme attr still resolved from the activity theme (theme
+         drift detection). The solid wallpaper now paints MaterialTheme's
+         surfaceContainer, so the inverse colors went away with the Compose
+         Material 3 migration. -->
     <color name="white">#FFFFFF</color>
-    <color name="whiteInverse">#000000</color>
     <color name="black">#000000</color>
-    <color name="blackInverse">#FFFFFF</color>
 
 </resources>

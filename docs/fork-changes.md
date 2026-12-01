@@ -32,10 +32,12 @@ by the original author. Report issues for this fork to this repository, not upst
 - The Compose screens take their colors and typography from the Material 3
   color scheme and type scale (`surfaceContainer*` surfaces, Roboto
   `headlineMedium`/`bodyLarge`/`displayLarge` text) instead of upstream's
-  translucent black/white XML palette with text shadows. The two XML attrs
-  that survive (`primaryColor`, `primaryInverseColor`) serve theme-drift
-  detection and the solid wallpaper; everything else (styleables, translucent
-  color variants, density-bucketed text dimens, the bold-font overlay) is gone.
+  translucent black/white XML palette with text shadows. The solid wallpaper
+  paints `colorScheme.surfaceContainer`, so the home screen matches the
+  drawer and settings instead of pure white/black; the one surviving XML attr
+  (`primaryColor`) serves theme-drift detection, and everything else
+  (styleables, translucent color variants, density-bucketed text dimens, the
+  bold-font overlay) is gone.
 - Removes the bold font setting. Material 3's Roboto at the standard weights
   replaces the old sans-serif-light + optional sans-serif bold toggle; the
   stored preference is left orphaned (ignored), and a stored `BOLD_FONT`
