@@ -30,7 +30,7 @@ internal fun drawerPalette(): DrawerPalette {
     return DrawerPalette(
         large = large,
         small = typography.bodyLarge.copy(color = colorScheme.onBackground),
-        menuLabel = typography.labelLarge.copy(color = colorScheme.onBackground),
+        menuLabel = typography.labelLargeEmphasized.copy(color = colorScheme.onBackground),
         hint = large.copy(color = colorScheme.onSurfaceVariant),
     )
 }

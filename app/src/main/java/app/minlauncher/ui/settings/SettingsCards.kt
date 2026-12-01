@@ -193,7 +193,7 @@ private fun DateTimeRow(
             PlainPickerOption(
                 text = stringResource(R.string.on),
                 tag = "settings.dateTime.on",
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 onClick = {
                     controller.close()
                     callbacks.onSelectDateTime(Constants.DateTime.ON)
@@ -203,7 +203,7 @@ private fun DateTimeRow(
             PlainPickerOption(
                 text = stringResource(R.string.off),
                 tag = "settings.dateTime.off",
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 onClick = {
                     controller.close()
                     callbacks.onSelectDateTime(Constants.DateTime.OFF)
@@ -213,7 +213,7 @@ private fun DateTimeRow(
             PlainPickerOption(
                 text = stringResource(R.string.date_only),
                 tag = "settings.dateTime.dateOnly",
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 onClick = {
                     controller.close()
                     callbacks.onSelectDateTime(Constants.DateTime.DATE_ONLY)
@@ -271,7 +271,7 @@ private fun AlignmentPicker(
         PlainPickerOption(
             text = stringResource(if (bottom) R.string.bottom_on else R.string.bottom_off),
             tag = "settings.alignment.bottom",
-            style = palette.text.smallBold,
+            style = palette.text.smallEmphasized,
             onClick = callbacks.onToggleBottomAlignment,
             modifier = Modifier.padding(end = 16.dp, top = 6.dp, bottom = 6.dp),
         )
@@ -285,7 +285,7 @@ private fun AlignmentPicker(
         PlainPickerOption(
             text = stringResource(R.string.left),
             tag = "settings.alignment.left",
-            style = palette.text.smallBold,
+            style = palette.text.smallEmphasized,
             onClick = {
                 controller.close()
                 callbacks.onSelectAlignment(Gravity.START)
@@ -295,7 +295,7 @@ private fun AlignmentPicker(
         PlainPickerOption(
             text = stringResource(R.string.center),
             tag = "settings.alignment.center",
-            style = palette.text.smallBold,
+            style = palette.text.smallEmphasized,
             onClick = {
                 controller.close()
                 callbacks.onSelectAlignment(Gravity.CENTER)
@@ -305,7 +305,7 @@ private fun AlignmentPicker(
         PlainPickerOption(
             text = stringResource(R.string.right),
             tag = "settings.alignment.right",
-            style = palette.text.smallBold,
+            style = palette.text.smallEmphasized,
             onClick = {
                 controller.close()
                 callbacks.onSelectAlignment(Gravity.END)
@@ -419,12 +419,12 @@ private fun TextSizeRow(
             WeightedPickerOption(
                 text = "\u2212",
                 tag = "settings.textSize.minus",
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 onClick = { callbacks.onAdjustTextSize(-0.1f) },
             )
             Text(
                 text = label,
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 textAlign = TextAlign.Center,
                 modifier =
                     Modifier
@@ -435,7 +435,7 @@ private fun TextSizeRow(
             WeightedPickerOption(
                 text = "+",
                 tag = "settings.textSize.plus",
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 onClick = { callbacks.onAdjustTextSize(0.1f) },
             )
         }

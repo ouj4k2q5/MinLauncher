@@ -58,7 +58,7 @@ private fun ThemePickerOptions(
             PlainPickerOption(
                 text = stringResource(R.string.system_default),
                 tag = "settings.theme.system",
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 onClick = {
                     controller.close()
                     callbacks.onSelectTheme(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
@@ -69,7 +69,7 @@ private fun ThemePickerOptions(
         PlainPickerOption(
             text = stringResource(R.string.light),
             tag = "settings.theme.light",
-            style = palette.text.smallBold,
+            style = palette.text.smallEmphasized,
             onClick = {
                 controller.close()
                 callbacks.onSelectTheme(AppCompatDelegate.MODE_NIGHT_NO)
@@ -79,7 +79,7 @@ private fun ThemePickerOptions(
         PlainPickerOption(
             text = stringResource(R.string.dark),
             tag = "settings.theme.dark",
-            style = palette.text.smallBold,
+            style = palette.text.smallEmphasized,
             onClick = {
                 controller.close()
                 callbacks.onSelectTheme(AppCompatDelegate.MODE_NIGHT_YES)
