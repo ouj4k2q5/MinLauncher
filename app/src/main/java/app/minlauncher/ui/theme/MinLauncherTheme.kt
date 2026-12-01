@@ -46,6 +46,7 @@ fun MinLauncherTheme(
         }
     MaterialExpressiveTheme(
         colorScheme = if (darkTheme) darkColorScheme() else expressiveLightColorScheme(),
+        typography = expressiveTypography(),
         content = content,
     )
 }

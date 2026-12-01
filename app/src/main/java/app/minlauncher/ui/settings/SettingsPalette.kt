@@ -38,7 +38,7 @@ internal fun settingsPalette(): SettingsPalette {
     return SettingsPalette(
         text =
             SettingsTextStyles(
-                large = typography.headlineMedium.copy(color = colorScheme.onBackground),
+                large = typography.headlineMediumEmphasized.copy(color = colorScheme.onBackground),
                 small = small,
                 smallBold = small.copy(fontWeight = FontWeight.Bold),
             ),
