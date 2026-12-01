@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Still resolved from the activity theme: MainActivity.checkTheme detects
-         theme drift via primaryColor, and AppRoot paints the solid wallpaper
-         with primaryInverseColor. Everything else the Compose migration
-         replaced with MaterialTheme colorScheme/typography. -->
+         theme drift via primaryColor. Everything else the Compose migration
+         replaced with MaterialTheme colorScheme/typography (the solid
+         wallpaper now paints MaterialTheme.colorScheme.surfaceContainer). -->
     <attr name="primaryColor" format="color" />
-    <attr name="primaryInverseColor" format="color" />
 </resources>

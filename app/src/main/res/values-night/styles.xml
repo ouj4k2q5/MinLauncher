@@ -32,7 +32,6 @@
         <item name="colorAccent">@color/white</item>
 
         <item name="primaryColor">@color/white</item>
-        <item name="primaryInverseColor">@color/whiteInverse</item>
 
     </style>
 

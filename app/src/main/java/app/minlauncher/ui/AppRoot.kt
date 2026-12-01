@@ -8,6 +8,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -30,9 +31,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.defaultPopTransitionSpec
 import androidx.navigation3.ui.defaultPredictivePopTransitionSpec
 import androidx.navigation3.ui.defaultTransitionSpec
-import app.minlauncher.R
 import app.minlauncher.data.LauncherRepository
-import app.minlauncher.helper.getColorFromAttr
 import app.minlauncher.helper.isEinkDisplay
 import app.minlauncher.helper.isSystemAnimationsDisabled
 import app.minlauncher.ui.drawer.DrawerEntry
@@ -80,8 +79,6 @@ fun AppRoot(
     // animator did.
     val instant = remember(context) { context.isEinkDisplay() || context.isSystemAnimationsDisabled() }
     val solidWallpaper by repository.solidWallpaper.collectAsStateWithLifecycle()
-    val backgroundColor =
-        if (solidWallpaper) Color(context.getColorFromAttr(R.attr.primaryInverseColor)) else Color.Transparent
 
     // The dialog is root-scoped, like the old activity-wide message overlay: it
     // stays up across entry changes (a hide in the drawer posts HIDDEN and then
@@ -92,6 +89,13 @@ fun AppRoot(
     }
 
     MinLauncherTheme(appTheme) {
+        // The solid wallpaper is the same Material 3 surfaceContainer the
+        // drawer and settings roots paint, so the home screen blends with
+        // them; off, the window stays transparent and shows the system
+        // wallpaper. Reading it here (inside the theme) also makes it follow
+        // system dark-mode flips via recomposition.
+        val backgroundColor =
+            if (solidWallpaper) MaterialTheme.colorScheme.surfaceContainer else Color.Transparent
         Box(
             Modifier
                 .fillMaxSize()

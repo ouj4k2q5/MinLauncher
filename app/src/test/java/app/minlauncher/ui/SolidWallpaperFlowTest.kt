@@ -2,6 +2,7 @@ package app.minlauncher.ui
 
 import android.graphics.Color
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
@@ -12,8 +13,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
-import app.minlauncher.R
-import app.minlauncher.helper.getColorFromAttr
 import app.minlauncher.testing.TestMainActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -45,9 +44,10 @@ class SolidWallpaperFlowTest {
             firstOpen = false
             solidWallpaper = true
         }.use { scenario ->
-            scenario.assertBackgroundColor { activity ->
-                activity.getColorFromAttr(R.attr.primaryInverseColor)
-            }
+            // The default test appTheme is MODE_NIGHT_YES, so the backdrop is
+            // the dark scheme's surfaceContainer — the same role the drawer
+            // and settings roots paint.
+            scenario.assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
         }
     }
 
@@ -67,9 +67,7 @@ class SolidWallpaperFlowTest {
 
             composeRule.onNodeWithTag("settings.wallpaper").performScrollTo().performClick()
             scenario.popToHome()
-            scenario.assertBackgroundColor { activity ->
-                activity.getColorFromAttr(R.attr.primaryInverseColor)
-            }
+            scenario.assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
 
             openSettings()
             composeRule.onNodeWithTag("settings.wallpaper").performScrollTo().performClick()
@@ -116,14 +114,12 @@ class SolidWallpaperFlowTest {
             composeRule.onNodeWithTag("settings.appTheme").performScrollTo().performClick()
             composeRule.onNodeWithTag("settings.theme.dark").performClick()
             assertEquals(AppCompatDelegate.MODE_NIGHT_YES, testPrefs().appTheme)
-            // Expect the literal dark-theme backdrop, not the activity's own
-            // theme attr: if setAppTheme's recreate() stopped happening, a stale
-            // light-themed activity would resolve the attr to the light value
-            // and match its own (unrepainted) background, hiding the bug.
+            // Expect the dark scheme's backdrop, resolved independently of the
+            // activity: if setAppTheme's recreate() stopped happening, AppRoot
+            // would still hold the light appTheme value and paint the light
+            // surfaceContainer instead, so this still catches the bug.
             scenario.popToHome()
-            scenario.assertBackgroundColor { activity ->
-                activity.getColor(R.color.whiteInverse)
-            }
+            scenario.assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
         }
     }
 
@@ -137,9 +133,8 @@ class SolidWallpaperFlowTest {
      * and right of it), so the captured pixel is the root background composited
      * with whatever is behind it — [Color.TRANSPARENT] for no solid wallpaper.
      */
-    private fun ActivityScenario<TestMainActivity>.assertBackgroundColor(expected: (TestMainActivity) -> Int) {
-        var expectedColor = 0
-        onActivity { activity -> expectedColor = expected(activity) }
+    private fun ActivityScenario<TestMainActivity>.assertBackgroundColor(expected: () -> Int) {
+        val expectedColor = expected()
         val corner = composeRule.onNodeWithTag("root").captureToImage().toPixelMap()[0, 0]
         assertEquals(expectedColor, corner.toArgb())
     }

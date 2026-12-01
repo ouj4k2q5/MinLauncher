@@ -18,9 +18,9 @@ import androidx.compose.runtime.Composable
  *
  * Every screen reads its palette from the MaterialTheme colorScheme and
  * typography (the former black/white XML palette was dropped in the Material 3
- * migration); the only attrs.xml survivors are primaryColor (theme-drift
- * detection in MainActivity) and primaryInverseColor (the solid wallpaper
- * painted by AppRoot).
+ * migration); the only attrs.xml survivor is primaryColor (theme-drift
+ * detection in MainActivity), and the solid wallpaper AppRoot paints is
+ * colorScheme.surfaceContainer.
  *
  * [appTheme] uses the same `AppCompatDelegate.MODE_NIGHT_*` values that
  * `Prefs.appTheme` stores and `MainActivity` hands to
