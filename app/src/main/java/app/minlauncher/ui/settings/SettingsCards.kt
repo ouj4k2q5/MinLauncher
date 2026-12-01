@@ -336,20 +336,6 @@ internal fun AppearanceCard(
                 systemThemeOption = systemThemeOption,
             )
         }
-        ActionRow(
-            content =
-                SettingRowContent(
-                    label = stringResource(R.string.bold_font),
-                    value = stringResource(if (state.boldFont) R.string.on else R.string.off),
-                    tag = "settings.boldFont",
-                ),
-            palette = palette,
-            onClick = {
-                controller.close()
-                callbacks.onToggleBoldFont()
-            },
-            modifier = Modifier.padding(top = 12.dp),
-        )
         TextSizeRow(state.textSizeLabel, palette, callbacks, controller, Modifier.padding(top = 12.dp, bottom = 4.dp))
     }
 }

@@ -23,7 +23,6 @@ internal fun SettingsScreenHost(
     val statusBarOn by viewModel.showStatusBar.collectAsStateWithLifecycle()
     val screenTimeEnabled by viewModel.screenTimeEnabled.collectAsStateWithLifecycle()
     val textSizeScale by viewModel.textSizeScale.collectAsStateWithLifecycle()
-    val boldFont by viewModel.boldFont.collectAsStateWithLifecycle()
     val solidWallpaper by viewModel.solidWallpaper.collectAsStateWithLifecycle()
     val swipeLeftEnabled by viewModel.swipeLeftEnabled.collectAsStateWithLifecycle()
     val swipeRightEnabled by viewModel.swipeRightEnabled.collectAsStateWithLifecycle()
@@ -44,7 +43,6 @@ internal fun SettingsScreenHost(
                 solidWallpaper = solidWallpaper,
                 showThemeRow = !viewModel.einkDisplay,
                 appTheme = viewModel.appTheme,
-                boldFont = boldFont,
                 textSizeLabel = "%.1f".format(displayedTextSize),
                 swipeLeftAppName = viewModel.swipeLeftAppName,
                 swipeRightAppName = viewModel.swipeRightAppName,

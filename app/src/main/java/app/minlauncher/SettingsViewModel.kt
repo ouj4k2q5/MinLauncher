@@ -35,7 +35,6 @@ class SettingsViewModel(
     val homeAppsNum get() = repository.homeAppsNum
     val screenTimeEnabled get() = repository.screenTimeEnabled
     val textSizeScale get() = repository.textSizeScale
-    val boldFont get() = repository.boldFont
     val solidWallpaper get() = repository.solidWallpaper
     val swipeLeftEnabled get() = repository.swipeLeftEnabled
     val swipeRightEnabled get() = repository.swipeRightEnabled

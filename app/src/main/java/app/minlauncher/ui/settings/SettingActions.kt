@@ -150,14 +150,6 @@ internal fun updateTheme(
     activity.recreate()
 }
 
-internal fun toggleBoldFont(
-    activity: Activity,
-    prefs: Prefs,
-) {
-    prefs.boldFont = !prefs.boldFont
-    activity.recreate()
-}
-
 internal fun adjustTextSizePreview(
     context: Context,
     prefs: Prefs,

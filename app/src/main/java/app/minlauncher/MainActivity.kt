@@ -55,7 +55,6 @@ class MainActivity : AppCompatActivity() {
         if (isEinkDisplay()) prefs.appTheme = AppCompatDelegate.MODE_NIGHT_NO
         AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
         super.onCreate(savedInstanceState)
-        if (prefs.boldFont) theme.applyStyle(R.style.BoldFontOverlay, true)
         // The theme is read once here: theme changes go through prefs +
         // Activity.recreate(), so AppRoot gets a fresh value per activity.
         setContent {

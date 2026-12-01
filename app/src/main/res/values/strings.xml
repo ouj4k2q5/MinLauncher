@@ -53,7 +53,6 @@
     <string name="info">Info</string>
     <string name="delete">Uninstall</string>
     <string name="text_size">Text size</string>
-    <string name="bold_font">Bold font</string>
     <string name="long_press_to_select_app">Long-press to select an app</string>
     <string name="unable_to_open_app">Can\'t open app</string>
     <string name="unable_to_open_app_info">Can\'t open app info</string>

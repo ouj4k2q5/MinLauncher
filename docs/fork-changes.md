@@ -29,6 +29,17 @@ by the original author. Report issues for this fork to this repository, not upst
   gesture contracts live on inside the Compose home screen. Navigation runs on
   Navigation 3 (`ui/AppRoot.kt`), with each screen a `NavDisplay` entry; no
   fragments or ViewBinding remain.
+- The Compose screens take their colors and typography from the Material 3
+  color scheme and type scale (`surfaceContainer*` surfaces, Roboto
+  `headlineMedium`/`bodyLarge`/`displayLarge` text) instead of upstream's
+  translucent black/white XML palette with text shadows. The two XML attrs
+  that survive (`primaryColor`, `primaryInverseColor`) serve theme-drift
+  detection and the solid wallpaper; everything else (styleables, translucent
+  color variants, density-bucketed text dimens, the bold-font overlay) is gone.
+- Removes the bold font setting. Material 3's Roboto at the standard weights
+  replaces the old sans-serif-light + optional sans-serif bold toggle; the
+  stored preference is left orphaned (ignored), and a stored `BOLD_FONT`
+  value does not affect anything.
 - Removes the ability to long-press the clock, date, or screen-time text and assign
   any installed app to it. Tapping them now always opens a fixed destination: the
   installed clock app (falling back to the system alarm intent), the calendar, or
