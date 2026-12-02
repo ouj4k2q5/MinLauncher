@@ -193,7 +193,7 @@ private fun BoxScope.AccessibilityPanel(
         ) {
             Text(
                 text = stringResource(R.string.close),
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 modifier =
                     Modifier
                         .padding(end = 20.dp, top = 4.dp, bottom = 4.dp)
@@ -202,7 +202,7 @@ private fun BoxScope.AccessibilityPanel(
             )
             Text(
                 text = stringResource(if (state.accessibilityServiceEnabled) R.string.disable else R.string.enable),
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 modifier =
                     Modifier
                         .padding(end = 4.dp, top = 4.dp, bottom = 4.dp)

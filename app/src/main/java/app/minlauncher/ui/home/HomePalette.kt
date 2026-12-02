@@ -40,7 +40,7 @@ internal fun homePalette(): HomePalette {
                 textDecoration = TextDecoration.Underline,
             ),
         small = body,
-        clock = typography.displayLarge.copy(color = colorScheme.onBackground),
+        clock = typography.displayLargeEmphasized.copy(color = colorScheme.onBackground),
         date = body,
     )
 }

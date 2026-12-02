@@ -6,14 +6,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import app.minlauncher.R
 import app.minlauncher.data.Constants
 
 internal data class SettingsTextStyles(
     val large: TextStyle,
     val small: TextStyle,
-    val smallBold: TextStyle,
+    val smallEmphasized: TextStyle,
 )
 
 internal data class SettingsPalette(
@@ -22,8 +21,9 @@ internal data class SettingsPalette(
 
 /**
  * The settings screen's text styles, mapped onto the Material 3 type roles
- * and color scheme: card/section titles headlineMedium, rows bodyLarge
- * (bold variant for values), all in the scheme's onBackground. Surfaces are
+ * and color scheme: card/section titles headlineMediumEmphasized (the M3
+ * Expressive emphasis role for headings), rows bodyLarge (the emphasized
+ * variant for values), all in the scheme's onBackground. Surfaces are
  * read from [MaterialTheme.colorScheme] at their use sites: the screen root
  * is surfaceContainer, cards surfaceContainerHigh and inline pickers /
  * dialogs surfaceContainerHighest, with outlineVariant borders. The former
@@ -38,9 +38,9 @@ internal fun settingsPalette(): SettingsPalette {
     return SettingsPalette(
         text =
             SettingsTextStyles(
-                large = typography.headlineMedium.copy(color = colorScheme.onBackground),
+                large = typography.headlineMediumEmphasized.copy(color = colorScheme.onBackground),
                 small = small,
-                smallBold = small.copy(fontWeight = FontWeight.Bold),
+                smallEmphasized = typography.bodyLargeEmphasized.copy(color = colorScheme.onBackground),
             ),
     )
 }

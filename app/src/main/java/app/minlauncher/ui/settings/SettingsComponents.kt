@@ -84,7 +84,7 @@ internal fun ActionRow(
         )
         Text(
             text = content.value,
-            style = palette.text.smallBold,
+            style = palette.text.smallEmphasized,
             color = style.valueColor ?: Color.Unspecified,
             maxLines = 1,
             modifier = Modifier.padding(start = 24.dp, end = 4.dp),
@@ -119,7 +119,7 @@ internal fun PickerRow(
             )
             Text(
                 text = spec.content.value,
-                style = palette.text.smallBold,
+                style = palette.text.smallEmphasized,
                 modifier = Modifier.padding(start = 24.dp, end = 4.dp),
             )
         }
