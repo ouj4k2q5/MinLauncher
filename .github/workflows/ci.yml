@@ -30,7 +30,7 @@ jobs:
       pull-requests: write
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
 
       - name: detekt baseline must not grow
         # The baseline is a ratchet (see docs/development.md): it may shrink but
@@ -44,14 +44,14 @@ jobs:
           exit 1
           fi
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: '21'
           # No `cache: gradle` here: setup-gradle below owns the Gradle User Home cache
           # and the two interfere with each other.
 
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.4.1
         # Wrapper validation is built in, so no separate wrapper-validation step is
         # needed. Caching is on by default and only writes from the default branch.
 
@@ -80,7 +80,7 @@ jobs:
         # Fork PRs get a read-only GITHUB_TOKEN, so the comment is skipped
         # there; the job summary still renders.
         if: always()
-        uses: madrapps/jacoco-report@e51ce1f46f7f8b5331593f935e59cbaf44b84920 # v1.8.0
+        uses: madrapps/jacoco-report@v1.8.0
         with:
           paths: ${{ github.workspace }}/app/build/reports/coverage/test/debug/report.xml
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -93,7 +93,7 @@ jobs:
       - name: Upload reports
         # Reports are most useful precisely when the build failed.
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: reports
           # app/build/intermediates/roborazzi/ holds the *_actual.png / *_compare.png
@@ -106,7 +106,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/*.apk
