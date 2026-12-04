@@ -24,7 +24,7 @@ robolectric = "4.18.1"
 androidxTestCore = "1.7.0"
 androidxTestExtJunit = "1.3.0"
 espressoCore = "3.7.0"
-roborazzi = "1.79.0"
+roborazzi = "1.80.0"
 jacoco = "0.8.16"
 # Must track kotlinStdlib: the Compose compiler Gradle plugin is versioned
 # with the Kotlin compiler it is built against. The kotlinx-serialization
