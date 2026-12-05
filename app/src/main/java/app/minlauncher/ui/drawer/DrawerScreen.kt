@@ -5,7 +5,6 @@ import android.view.Gravity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,17 +18,18 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberOverscrollEffect
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldBuffer
-import androidx.compose.foundation.text.input.TextFieldDecorator
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,8 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -48,7 +46,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -106,7 +103,6 @@ internal fun DrawerScreen(
             onUserEdit = { userEditedQuery = true },
             canRename = state.canRename,
             palette = palette,
-            textAlign = textAlign,
             searchHint = state.searchHint,
             focusRequester = searchFocus,
             onSubmit = { submitQuery(query.text.toString(), filtered, callbacks) },
@@ -138,7 +134,6 @@ private fun DrawerSearchArea(
     onUserEdit: () -> Unit,
     canRename: Boolean,
     palette: DrawerPalette,
-    textAlign: TextAlign,
     searchHint: String,
     focusRequester: FocusRequester,
     onSubmit: () -> Unit,
@@ -156,7 +151,7 @@ private fun DrawerSearchArea(
         SearchField(
             query = query,
             onUserEdit = onUserEdit,
-            style = palette.large.copy(textAlign = textAlign),
+            style = palette.large,
             hint = searchHint,
             focusRequester = focusRequester,
             onSubmit = onSubmit,
@@ -195,7 +190,7 @@ private fun DrawerSearchArea(
     }
 }
 
-/** The old SearchView: text_large, primary color, no cursor, flag-dependent hint, search IME action. */
+/** The drawer query field, built on the Material 3 search bar's standalone input field. */
 @Suppress("LongParameterList") // plain wiring of the query field's inputs
 @Composable
 private fun SearchField(
@@ -207,33 +202,23 @@ private fun SearchField(
     onSubmit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    BasicTextField(
-        state = query,
-        inputTransformation = SearchQueryTransformation(onUserEdit),
-        textStyle = style,
-        cursorBrush = SolidColor(Color.Transparent),
-        lineLimits = TextFieldLineLimits.SingleLine,
-        keyboardOptions =
-            KeyboardOptions(
-                capitalization = KeyboardCapitalization.Sentences,
-                autoCorrectEnabled = false,
-                imeAction = ImeAction.Search,
-            ),
-        onKeyboardAction = KeyboardActionHandler { onSubmit() },
+    SearchBarDefaults.InputField(
+        textFieldState = query,
+        searchBarState = rememberSearchBarState(),
+        onSearch = { onSubmit() },
         modifier =
             modifier
                 .focusRequester(focusRequester)
                 .testTag("drawer.search"),
-        decorator =
-            TextFieldDecorator { innerTextField ->
-                Box {
-                    if (query.text.isEmpty()) {
-                        // The old style set the hint to the same primary color.
-                        Text(hint, style = style)
-                    }
-                    innerTextField()
-                }
-            },
+        textStyle = style,
+        placeholder = { Text(hint, style = style) },
+        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+        inputTransformation = SearchQueryTransformation(onUserEdit),
+        keyboardOptions =
+            KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                autoCorrectEnabled = false,
+            ),
     )
 }
 
