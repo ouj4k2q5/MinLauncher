@@ -2,10 +2,10 @@
 
 ## Automation
 
-| Workflow | Trigger | Result |
-|---|---|---|
-| [`ci.yml`](../.github/workflows/ci.yml) | Push to a branch or pull request | Runs tests, lint, debug and release builds; uploads reports and the debug APK |
-| [`release.yml`](../.github/workflows/release.yml) | Push of a `v*` tag | Builds and signs the release APK, verifies it, attests provenance, publishes a GitHub Release, and retains the R8 mapping for 90 days |
+| Workflow                                          | Trigger                          | Result                                                                                                                                |
+|---------------------------------------------------|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| [`ci.yml`](../.github/workflows/ci.yml)           | Push to a branch or pull request | Runs tests, lint, debug and release builds; uploads reports and the debug APK                                                         |
+| [`release.yml`](../.github/workflows/release.yml) | Push of a `v*` tag               | Builds and signs the release APK, verifies it, attests provenance, publishes a GitHub Release, and retains the R8 mapping for 90 days |
 
 Release builds run tests and lint again because a tag can point at a commit that did
 not pass branch CI. GitHub Actions are pinned to commit SHAs; Dependabot updates
@@ -66,12 +66,12 @@ keytool -genkeypair -v \
 Keep the keystore outside the repository. Add these repository secrets under
 **Settings → Secrets and variables → Actions**:
 
-| Secret | Value |
-|---|---|
-| `KEYSTORE_BASE64` | Output of `base64 -i release.jks` |
-| `KEYSTORE_PASSWORD` | Keystore password |
-| `KEY_ALIAS` | `minlauncher` |
-| `KEY_PASSWORD` | Key password |
+| Secret              | Value                             |
+|---------------------|-----------------------------------|
+| `KEYSTORE_BASE64`   | Output of `base64 -i release.jks` |
+| `KEYSTORE_PASSWORD` | Keystore password                 |
+| `KEY_ALIAS`         | `minlauncher`                     |
+| `KEY_PASSWORD`      | Key password                      |
 
 Adding required reviewers to the `release` GitHub environment makes a tag push wait
 for approval before publishing.
