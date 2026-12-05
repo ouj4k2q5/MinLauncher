@@ -37,7 +37,7 @@ class MyAccessibilityServiceTest {
 
         assertEquals(
             listOf(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN),
-            shadowOf(service).getGlobalActionsPerformed(),
+            shadowOf(service).globalActionsPerformed,
         )
     }
 
@@ -49,7 +49,7 @@ class MyAccessibilityServiceTest {
         LockRequest.send(application)
         shadowOf(Looper.getMainLooper()).idle()
 
-        assertTrue(shadowOf(service).getGlobalActionsPerformed().isEmpty())
+        assertTrue(shadowOf(service).globalActionsPerformed.isEmpty())
     }
 
     @Test

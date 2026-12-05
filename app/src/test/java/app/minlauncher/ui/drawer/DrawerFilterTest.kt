@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 class DrawerFilterTest {
     private val apps =
         fakeApps("Browser", "Café", "Chat App", "Maps", "Music") +
-            listOf(AppModel.PrivateSpaceHeader(isLocked = true))
+            listOf(AppModel.PrivateSpaceHeader())
 
     @Test
     fun `a blank query shows the whole list`() {

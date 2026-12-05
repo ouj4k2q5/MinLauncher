@@ -1,7 +1,6 @@
 package app.minlauncher
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -258,7 +257,7 @@ class MainActivity : AppCompatActivity() {
         data: Intent?,
     ) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == Constants.REQUEST_CODE_LAUNCHER_SELECTOR && resultCode == Activity.RESULT_OK) {
+        if (requestCode == Constants.REQUEST_CODE_LAUNCHER_SELECTOR && resultCode == RESULT_OK) {
             resetLauncherViaFakeActivity()
         }
     }

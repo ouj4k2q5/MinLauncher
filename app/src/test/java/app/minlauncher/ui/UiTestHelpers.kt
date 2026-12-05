@@ -31,7 +31,6 @@ fun fakeApp(
 ): AppModel.App =
     AppModel.App(
         appLabel = label,
-        key = null,
         appPackage = appPackage,
         activityClassName = activityClassName,
         user = user,

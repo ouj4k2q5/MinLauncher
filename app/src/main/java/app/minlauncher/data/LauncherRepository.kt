@@ -105,8 +105,8 @@ class LauncherRepository(
     val screenTimeValue = MutableStateFlow<String?>(null)
 
     val privateSpaceApps = MutableStateFlow<List<AppModel>?>(null)
-    val privateSpaceLocked = MutableStateFlow<Boolean>(true)
-    val privateSpaceAvailable = MutableStateFlow<Boolean>(false)
+    val privateSpaceLocked = MutableStateFlow(true)
+    val privateSpaceAvailable = MutableStateFlow(false)
 
     private var screenTimeJob: Job? = null
 

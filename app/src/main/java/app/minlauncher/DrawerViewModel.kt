@@ -39,8 +39,6 @@ class DrawerViewModel(
 
     fun getHiddenApps() = repository.getHiddenApps()
 
-    fun getPrivateSpaceAppList() = repository.getPrivateSpaceAppList()
-
     fun togglePrivateSpaceLock() = repository.togglePrivateSpaceLock()
 
     fun openPrivateSpaceSettings() {

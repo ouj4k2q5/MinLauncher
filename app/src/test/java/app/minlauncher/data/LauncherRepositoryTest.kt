@@ -37,7 +37,6 @@ class LauncherRepositoryTest {
     private val appA =
         AppModel.App(
             appLabel = "App A",
-            key = null,
             appPackage = "app.minlauncher.test.a",
             activityClassName = "app.minlauncher.test.a.MainActivity",
             user = Process.myUserHandle(),
@@ -46,7 +45,6 @@ class LauncherRepositoryTest {
     private val appB =
         AppModel.App(
             appLabel = "App B",
-            key = null,
             appPackage = "app.minlauncher.test.b",
             activityClassName = "app.minlauncher.test.b.MainActivity",
             user = Process.myUserHandle(),
@@ -55,7 +53,6 @@ class LauncherRepositoryTest {
     private val appC =
         AppModel.App(
             appLabel = "App C",
-            key = null,
             appPackage = "app.minlauncher.test.c",
             activityClassName = "app.minlauncher.test.c.MainActivity",
             user = Process.myUserHandle(),
@@ -64,7 +61,6 @@ class LauncherRepositoryTest {
     private val testApp =
         AppModel.App(
             appLabel = "Test App",
-            key = null,
             appPackage = "app.minlauncher.test.target",
             activityClassName = "app.minlauncher.test.target.MainActivity",
             user = Process.myUserHandle(),
@@ -73,7 +69,6 @@ class LauncherRepositoryTest {
     private val testShortcut =
         AppModel.PinnedShortcut(
             appLabel = "Test Shortcut",
-            key = null,
             appPackage = "app.minlauncher.test.target",
             shortcutId = "shortcut-1",
             user = Process.myUserHandle(),
@@ -353,7 +348,7 @@ class LauncherRepositoryTest {
                 repository.refreshHome.collect { homeRefreshes.add(it) }
             }
 
-            repository.selectedApp(AppModel.PrivateSpaceHeader(isLocked = true), Constants.FLAG_SET_HOME_APP_1)
+            repository.selectedApp(AppModel.PrivateSpaceHeader(), Constants.FLAG_SET_HOME_APP_1)
 
             assertEquals("", prefs.appName1)
             assertEquals("", prefs.appPackage1)

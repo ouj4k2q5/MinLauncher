@@ -11,26 +11,15 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
-import android.content.res.Resources
 import android.os.Build
 import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
-import android.view.View
-import android.view.WindowInsets
-import android.view.inputmethod.InputMethodManager
 import app.minlauncher.BuildConfig
 import app.minlauncher.R
 import app.minlauncher.data.Constants
 
 private const val TAG = "Extensions"
-
-fun View.hideKeyboard() {
-    clearFocus()
-    windowInsetsController?.hide(WindowInsets.Type.ime())
-    val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
-    imm?.hideSoftInputFromWindow(windowToken, 0)
-}
 
 fun Activity.showLauncherSelector(requestCode: Int) {
     val roleManager = getSystemService(Context.ROLE_SERVICE) as RoleManager
@@ -113,16 +102,10 @@ private fun Context.hasEinkRefreshRate(): Boolean {
 
 // Boox devices report 60Hz+ refresh rates, so the refresh rate check misses them
 @SuppressLint("PrivateApi")
-private fun isOnyxDevice(): Boolean {
-    if (Build.MANUFACTURER.equals("ONYX", ignoreCase = true)) return true
-    return try {
+private fun isOnyxDevice(): Boolean =
+    Build.MANUFACTURER.equals("ONYX", ignoreCase = true) ||
         // Onyx firmware ships its e-ink SDK classes in the boot classpath
-        Class.forName("android.onyx.ViewUpdateHelper")
-        true
-    } catch (_: Throwable) {
-        false
-    }
-}
+        runCatching { Class.forName("android.onyx.ViewUpdateHelper") }.isSuccess
 
 private fun isKnownEinkModel(): Boolean {
     val brand = Build.BRAND.lowercase()
@@ -192,5 +175,3 @@ fun Long.hasBeenHours(hours: Int): Boolean =
 
 fun Long.hasBeenMinutes(minutes: Int): Boolean =
     ((System.currentTimeMillis() - this) / Constants.ONE_MINUTE_IN_MILLIS) >= minutes
-
-fun Int.dpToPx(): Int = (this * Resources.getSystem().displayMetrics.density).toInt()

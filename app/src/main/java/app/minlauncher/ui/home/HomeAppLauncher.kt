@@ -187,7 +187,6 @@ internal fun launchShortcut(
             shortcutId = shortcutId,
             appLabel = shortcutLabel,
             user = getUserHandleFromString(context, userString),
-            key = null,
             appPackage = packageName,
             isNew = false,
         ),
@@ -208,7 +207,6 @@ internal fun launchApp(
     viewModel.selectedApp(
         AppModel.App(
             appLabel = appName,
-            key = null,
             appPackage = packageName,
             activityClassName = activityClassName,
             isNew = false,

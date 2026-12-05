@@ -246,9 +246,9 @@ private fun searchHint(
     context: Context,
     flag: Int,
 ): String =
-    when {
-        flag == Constants.FLAG_HIDDEN_APPS -> context.getString(R.string.hidden_apps)
-        flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_SWIPE_RIGHT_APP ->
+    when (flag) {
+        Constants.FLAG_HIDDEN_APPS -> context.getString(R.string.hidden_apps)
+        in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_SWIPE_RIGHT_APP ->
             context.getString(R.string.select_app_hint)
 
         else -> context.getString(R.string.search_hint)

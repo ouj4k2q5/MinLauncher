@@ -15,9 +15,7 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.util.Log
 import android.util.TypedValue
-import android.view.View
 import android.view.WindowManager
-import android.view.animation.LinearInterpolator
 import android.widget.Toast
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
@@ -63,15 +61,14 @@ fun isPackageInstalled(
 fun isPrivateSpaceProfile(
     context: Context,
     userHandle: UserHandle,
-): Boolean {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return false
-    return try {
-        val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
-        launcherApps.getLauncherUserInfo(userHandle)?.userType == "android.os.usertype.profile.PRIVATE"
-    } catch (_: Exception) {
-        false
-    }
-}
+): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
+        try {
+            val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
+            launcherApps.getLauncherUserInfo(userHandle)?.userType == "android.os.usertype.profile.PRIVATE"
+        } catch (_: Exception) {
+            false
+        }
 
 fun isPrivateSpaceLocked(
     context: Context,
@@ -113,7 +110,6 @@ suspend fun getPrivateSpaceApps(
                 appList.add(
                     AppModel.App(
                         appLabel = appLabelShown,
-                        key = collator.getCollationKey(app.label.toString()),
                         appPackage = app.applicationInfo.packageName,
                         activityClassName = app.componentName.className,
                         isNew = false,
@@ -297,30 +293,32 @@ fun Context.openUrl(url: String) {
 fun Context.isSystemApp(
     packageName: String,
     user: UserHandle? = null,
-): Boolean {
-    if (packageName.isBlank()) return true
-    return try {
-        val launcherApps = getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
-        val targetUser = user ?: android.os.Process.myUserHandle()
-        val activityList = launcherApps.getActivityList(packageName, targetUser)
-        if (activityList.isNotEmpty()) {
-            val applicationInfo = activityList.first().applicationInfo
-            (
-                (applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0) ||
-                    (applicationInfo.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0)
-            )
-        } else {
-            val applicationInfo = packageManager.getApplicationInfo(packageName, 0)
-            (
-                (applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0) ||
-                    (applicationInfo.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0)
-            )
+): Boolean =
+// A blank package never resolves to an activity, and the fallback
+// PackageManager lookup below would misreport launcher-chooser phantoms;
+    // treat it as a system app like the old early return did.
+    packageName.isBlank() ||
+        try {
+            val launcherApps = getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
+            val targetUser = user ?: android.os.Process.myUserHandle()
+            val activityList = launcherApps.getActivityList(packageName, targetUser)
+            if (activityList.isNotEmpty()) {
+                val applicationInfo = activityList.first().applicationInfo
+                (
+                    (applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0) ||
+                        (applicationInfo.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0)
+                )
+            } else {
+                val applicationInfo = packageManager.getApplicationInfo(packageName, 0)
+                (
+                    (applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0) ||
+                        (applicationInfo.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0)
+                )
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to check if app is a system app", e)
+            false
         }
-    } catch (e: Exception) {
-        Log.e(TAG, "Failed to check if app is a system app", e)
-        false
-    }
-}
 
 fun Context.uninstall(packageName: String) {
     val intent = Intent(Intent.ACTION_DELETE)
@@ -338,19 +336,6 @@ fun Context.getColorFromAttr(
         "Failed to resolve attribute $attrColor"
     }
     return typedValue.data
-}
-
-fun View.animateAlpha(alpha: Float = 1.0f) {
-    if (context.isEinkDisplay()) {
-        this.alpha = alpha
-        return
-    }
-    this.animate().apply {
-        interpolator = LinearInterpolator()
-        duration = 200
-        alpha(alpha)
-        start()
-    }
 }
 
 fun Context.deletePinnedShortcut(

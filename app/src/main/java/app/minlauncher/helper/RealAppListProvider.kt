@@ -61,7 +61,6 @@ object RealAppListProvider : AppListProvider {
                             appList.add(
                                 AppModel.App(
                                     appLabel = appLabelShown,
-                                    key = collator.getCollationKey(app.label.toString()),
                                     appPackage = app.applicationInfo.packageName,
                                     activityClassName = app.componentName.className,
                                     isNew =
@@ -78,7 +77,7 @@ object RealAppListProvider : AppListProvider {
                 if (includeRegularApps) {
                     val pinned =
                         try {
-                            getPinnedShortcuts(context, prefs, collator)
+                            getPinnedShortcuts(context, prefs)
                         } catch (_: Exception) {
                             emptyList()
                         }
@@ -98,7 +97,6 @@ object RealAppListProvider : AppListProvider {
     private suspend fun getPinnedShortcuts(
         context: Context,
         prefs: Prefs,
-        collator: Collator,
     ): List<AppModel.PinnedShortcut> =
         withContext(Dispatchers.IO) {
             val pinnedShortcuts = mutableListOf<AppModel.PinnedShortcut>()
@@ -129,7 +127,6 @@ object RealAppListProvider : AppListProvider {
                                 pinnedShortcuts.add(
                                     AppModel.PinnedShortcut(
                                         appLabel = label,
-                                        key = collator.getCollationKey(label),
                                         appPackage = shortcut.`package`,
                                         shortcutId = shortcut.id,
                                         isNew = false,

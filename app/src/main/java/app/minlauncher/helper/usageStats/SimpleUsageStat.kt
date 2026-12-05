@@ -1,9 +1,5 @@
 package app.minlauncher.helper.usageStats
 
-import android.app.usage.UsageStats
-import android.icu.util.Calendar
-import java.util.concurrent.TimeUnit
-
 /**
  * A data class to hold simplified usage statistics.
  *
@@ -15,24 +11,4 @@ data class SimpleUsageStat(
     val day: Long,
     val timeUsed: Long,
     val applicationId: String,
-) {
-    /**
-     * Secondary constructor to create a SimpleUsageStat from the system's [UsageStats].
-     */
-    constructor(systemUsageStat: UsageStats) : this(
-        day = getEpochDay(systemUsageStat.lastTimeUsed),
-        timeUsed = systemUsageStat.totalTimeInForeground,
-        applicationId = systemUsageStat.packageName,
-    )
-
-    companion object {
-        /**
-         * Calculates the epoch day from a timestamp in milliseconds, compatible with API 24+.
-         * It manually calculates the day by using integer division on the milliseconds.
-         */
-        private fun getEpochDay(lastTimeUsed: Long): Long {
-            val timeZoneOffset = Calendar.getInstance().timeZone.getOffset(lastTimeUsed)
-            return TimeUnit.MILLISECONDS.toDays(lastTimeUsed + timeZoneOffset)
-        }
-    }
-}
+)
