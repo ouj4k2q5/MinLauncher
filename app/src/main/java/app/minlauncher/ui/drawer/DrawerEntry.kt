@@ -251,7 +251,7 @@ private fun searchHint(
         flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_SWIPE_RIGHT_APP ->
             context.getString(R.string.select_app_hint)
 
-        else -> "___"
+        else -> context.getString(R.string.search_hint)
     }
 
 private fun createDrawerCallbacks(deps: DrawerEntryDeps): DrawerCallbacks {

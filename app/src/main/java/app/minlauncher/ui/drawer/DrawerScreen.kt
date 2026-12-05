@@ -152,6 +152,7 @@ private fun DrawerSearchArea(
             query = query,
             onUserEdit = onUserEdit,
             style = palette.large,
+            hintStyle = palette.hint,
             hint = searchHint,
             focusRequester = focusRequester,
             onSubmit = onSubmit,
@@ -197,6 +198,7 @@ private fun SearchField(
     query: TextFieldState,
     onUserEdit: () -> Unit,
     style: TextStyle,
+    hintStyle: TextStyle,
     hint: String,
     focusRequester: FocusRequester,
     onSubmit: () -> Unit,
@@ -211,7 +213,7 @@ private fun SearchField(
                 .focusRequester(focusRequester)
                 .testTag("drawer.search"),
         textStyle = style,
-        placeholder = { Text(hint, style = style) },
+        placeholder = { Text(hint, style = hintStyle) },
         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
         inputTransformation = SearchQueryTransformation(onUserEdit),
         keyboardOptions =
