@@ -83,6 +83,7 @@
     <string name="shortcut_not_found">Shortcut not found</string>
     <string name="unable_to_open_shortcut">Can\'t open shortcut</string>
     <string name="select_app_hint">Please select an app</string>
+    <string name="search_hint">Search apps</string>
     <string name="hide_pinned_shortcut_not_supported">Hiding pinned shortcuts is not supported</string>
     <string name="swipe_left_app_default">Camera</string>
     <string name="swipe_right_app_default">Phone</string>

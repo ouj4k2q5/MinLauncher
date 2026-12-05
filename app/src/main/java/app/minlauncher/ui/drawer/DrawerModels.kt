@@ -19,7 +19,6 @@ import app.minlauncher.data.AppModel
 data class DrawerUiState(
     val apps: List<AppModel>,
     val flag: Int,
-    /** Flag-dependent hint, matching the old queryHint: "___", "Hidden apps" or "Please select an app". */
     val searchHint: String,
     val canRename: Boolean,
     val appLabelAlignment: Int,

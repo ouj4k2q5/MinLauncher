@@ -19,7 +19,7 @@ private fun previewApp(label: String): AppModel.App =
     )
 
 // The settled state the previews render: the plain launch-app drawer with a
-// full list, the "___" search hint and no keyboard.
+// full list, the "Search apps" search hint and no keyboard.
 private val previewApps =
     listOf("Browser", "Camera", "Mail", "Chat", "Maps", "Music", "Notes", "Files").map(::previewApp)
 
@@ -27,7 +27,7 @@ private val previewState =
     DrawerUiState(
         apps = previewApps,
         flag = Constants.FLAG_LAUNCH_APP,
-        searchHint = "___",
+        searchHint = "Search apps",
         canRename = false,
         appLabelAlignment = Gravity.START,
         autoShowKeyboard = false,

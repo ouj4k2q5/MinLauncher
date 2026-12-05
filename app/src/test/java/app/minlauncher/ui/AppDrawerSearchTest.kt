@@ -78,4 +78,13 @@ class AppDrawerSearchTest {
             composeRule.onNodeWithText("Music").assertDoesNotExist()
         }
     }
+
+    @Test
+    fun emptyDrawerShowsPlaceholderHint() {
+        launchLauncher(apps).use { scenario ->
+            scenario.openDrawer()
+
+            composeRule.onNodeWithText("Search apps").assertExists()
+        }
+    }
 }
