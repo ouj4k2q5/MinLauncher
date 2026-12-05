@@ -2,14 +2,14 @@
 
 ## Requirements
 
-| Component | Version                    |
-|---|----------------------------|
-| JDK | 21                         |
-| Gradle | 9.9.2, through the wrapper |
-| Android Gradle Plugin | 9.5.3                      |
-| `compileSdk` | 37                         |
-| `targetSdk` | 36                         |
-| `minSdk` | 30 (Android 11)            |
+| Component             | Version         |
+|-----------------------|-----------------|
+| JDK                   | 21              |
+| Gradle                | 9.9.3           |
+| Android Gradle Plugin | 9.5.3           |
+| `compileSdk`          | 37              |
+| `targetSdk`           | 36              |
+| `minSdk`              | 30 (Android 11) |
 
 ## Build and check
 
