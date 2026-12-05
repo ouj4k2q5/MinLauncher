@@ -12,7 +12,6 @@ import app.minlauncher.ui.theme.MinLauncherTheme
 private fun previewApp(label: String): AppModel.App =
     AppModel.App(
         appLabel = label,
-        key = null,
         appPackage = "app.minlauncher.preview.${label.lowercase()}",
         activityClassName = "app.minlauncher.preview.${label.lowercase()}.MainActivity",
         user = Process.myUserHandle(),

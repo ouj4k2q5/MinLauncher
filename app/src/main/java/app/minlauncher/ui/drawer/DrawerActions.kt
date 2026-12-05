@@ -111,7 +111,7 @@ internal fun updateCombinedAppList(
     val combined = apps.toMutableList()
 
     if (flag == Constants.FLAG_LAUNCH_APP && privateSpaceAvailable) {
-        combined.add(AppModel.PrivateSpaceHeader(isLocked = privateSpaceLocked))
+        combined.add(AppModel.PrivateSpaceHeader())
         if (!privateSpaceLocked) {
             privateSpaceApps?.let { combined.addAll(it) }
         }

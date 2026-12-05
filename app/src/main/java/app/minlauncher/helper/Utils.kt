@@ -15,9 +15,7 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.util.Log
 import android.util.TypedValue
-import android.view.View
 import android.view.WindowManager
-import android.view.animation.LinearInterpolator
 import android.widget.Toast
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
@@ -113,7 +111,6 @@ suspend fun getPrivateSpaceApps(
                 appList.add(
                     AppModel.App(
                         appLabel = appLabelShown,
-                        key = collator.getCollationKey(app.label.toString()),
                         appPackage = app.applicationInfo.packageName,
                         activityClassName = app.componentName.className,
                         isNew = false,
@@ -338,19 +335,6 @@ fun Context.getColorFromAttr(
         "Failed to resolve attribute $attrColor"
     }
     return typedValue.data
-}
-
-fun View.animateAlpha(alpha: Float = 1.0f) {
-    if (context.isEinkDisplay()) {
-        this.alpha = alpha
-        return
-    }
-    this.animate().apply {
-        interpolator = LinearInterpolator()
-        duration = 200
-        alpha(alpha)
-        start()
-    }
 }
 
 fun Context.deletePinnedShortcut(

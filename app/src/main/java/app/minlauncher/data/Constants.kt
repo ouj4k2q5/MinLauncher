@@ -1,11 +1,6 @@
 package app.minlauncher.data
 
 object Constants {
-    object Key {
-        const val FLAG = "flag"
-        const val RENAME = "rename"
-    }
-
     object Dialog {
         const val ABOUT = "ABOUT"
         const val HIDDEN = "HIDDEN"
@@ -50,7 +45,6 @@ object Constants {
     const val REQUEST_CODE_LAUNCHER_SELECTOR = 678
 
     const val LONG_PRESS_DELAY_MS = 500L
-    const val ONE_DAY_IN_MILLIS = 86400000L
     const val ONE_HOUR_IN_MILLIS = 3600000L
     const val ONE_MINUTE_IN_MILLIS = 60000L
 

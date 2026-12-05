@@ -107,9 +107,8 @@ private fun SettingsContent(
     layout: SettingsLayout,
 ) {
     val context = LocalContext.current
-    // Deliberately stricter than Utils.animateAlpha: e-ink OR system animations
-    // disabled changes the disclosure scrim instantly; everyone else animates
-    // over 200ms with linear easing.
+    // e-ink OR system animations disabled changes the disclosure scrim
+    // instantly; everyone else animates over 200ms with linear easing.
     val instantAlpha = context.isEinkDisplay() || context.isSystemAnimationsDisabled()
     val scrollAlpha by animateFloatAsState(
         targetValue = if (state.accessibilityOverlayVisible) 0.5f else 1f,
