@@ -23,6 +23,7 @@ import kotlinx.coroutines.runBlocking
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * App-scoped owner of the Preferences DataStore that backs [Prefs].
@@ -131,7 +132,7 @@ class AppSettingsStore(
                     // Without the retry loop the collector would die on the
                     // first read failure and freeze the snapshot forever.
                     Log.e(TAG, "Failed to read committed settings; retrying", e)
-                    delay(COLLECT_RETRY_DELAY_MS)
+                    delay(COLLECT_RETRY_DELAY_MS.milliseconds)
                 }
             }
         }

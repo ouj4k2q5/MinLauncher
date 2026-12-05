@@ -43,18 +43,18 @@ class SolidWallpaperFlowTest {
         launchLauncher(fakeApps("Browser")) {
             firstOpen = false
             solidWallpaper = true
-        }.use { scenario ->
+        }.use {
             // The default test appTheme is MODE_NIGHT_YES, so the backdrop is
             // the dark scheme's surfaceContainer — the same role the drawer
             // and settings roots paint.
-            scenario.assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
+            assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
         }
     }
 
     @Test
     fun `launcher background stays transparent when the wallpaper setting is off`() {
-        launchLauncher(fakeApps("Browser")) { firstOpen = false }.use { scenario ->
-            scenario.assertBackgroundColor { Color.TRANSPARENT }
+        launchLauncher(fakeApps("Browser")) { firstOpen = false }.use {
+            assertBackgroundColor { Color.TRANSPARENT }
         }
     }
 
@@ -67,13 +67,13 @@ class SolidWallpaperFlowTest {
 
             composeRule.onNodeWithTag("settings.wallpaper").performScrollTo().performClick()
             scenario.popToHome()
-            scenario.assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
+            assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
 
             openSettings()
             composeRule.onNodeWithTag("settings.wallpaper").performScrollTo().performClick()
             assertEquals(false, testPrefs().solidWallpaper)
             scenario.popToHome()
-            scenario.assertBackgroundColor { Color.TRANSPARENT }
+            assertBackgroundColor { Color.TRANSPARENT }
         }
     }
 
@@ -98,7 +98,7 @@ class SolidWallpaperFlowTest {
                 assertNotSame(activityBeforeLongPress, activity)
             }
             scenario.popToHome()
-            scenario.assertBackgroundColor { Color.TRANSPARENT }
+            assertBackgroundColor { Color.TRANSPARENT }
         }
     }
 
@@ -119,7 +119,7 @@ class SolidWallpaperFlowTest {
             // would still hold the light appTheme value and paint the light
             // surfaceContainer instead, so this still catches the bug.
             scenario.popToHome()
-            scenario.assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
+            assertBackgroundColor { darkColorScheme().surfaceContainer.toArgb() }
         }
     }
 
@@ -133,7 +133,7 @@ class SolidWallpaperFlowTest {
      * and right of it), so the captured pixel is the root background composited
      * with whatever is behind it — [Color.TRANSPARENT] for no solid wallpaper.
      */
-    private fun ActivityScenario<TestMainActivity>.assertBackgroundColor(expected: () -> Int) {
+    private fun assertBackgroundColor(expected: () -> Int) {
         val expectedColor = expected()
         val corner = composeRule.onNodeWithTag("root").captureToImage().toPixelMap()[0, 0]
         assertEquals(expectedColor, corner.toArgb())

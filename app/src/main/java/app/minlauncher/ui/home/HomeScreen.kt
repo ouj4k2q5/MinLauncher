@@ -207,7 +207,7 @@ private fun BoxScope.HomeScreenTime(
 
 /** The centered (or bottom-aligned) column of home-app slots, like homeAppsLayout. */
 @Composable
-private fun BoxScope.HomeAppSlots(
+private fun HomeAppSlots(
     state: HomeUiState,
     palette: HomePalette,
     callbacks: HomeCallbacks,

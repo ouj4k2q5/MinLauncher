@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.SoftwareKeyboardController
 import app.minlauncher.data.AppModel
 import app.minlauncher.data.Constants
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Pull-down-to-exit: a finger drag leaving >10px unconsumed above the top of the list exits. */
 @Composable
@@ -102,7 +103,7 @@ private fun autoLaunchAllowed(
  * read of canScrollBackward misreports the pre-drag position (a drag away from
  * the top looks like it started mid-list, and a drag back to the top looks
  * like it started there). The top-ness is therefore recorded while idle
- * ([idleAtTop]) and consulted at drag start instead.
+ * ([`idleAtTop`) and consulted at drag start instead.
  */
 @Composable
 internal fun ObserveScrollForKeyboard(
@@ -155,7 +156,7 @@ internal fun ShowKeyboardOnStart(
             searchFocus.requestFocus()
             keyboard?.show()
             if (!windowFocused) {
-                delay(100)
+                delay(100.milliseconds)
                 keyboard?.show()
             }
         }

@@ -110,12 +110,12 @@ fun AppRoot(
                         rememberSaveableStateHolderNavEntryDecorator(),
                         rememberViewModelStoreNavEntryDecorator(),
                     ),
-                transitionSpec = if (instant) NoTransition else defaultTransitionSpec<MinLauncherNavKey>(),
-                popTransitionSpec = if (instant) NoTransition else defaultPopTransitionSpec<MinLauncherNavKey>(),
+                transitionSpec = if (instant) NoTransition else defaultTransitionSpec(),
+                popTransitionSpec = if (instant) NoTransition else defaultPopTransitionSpec(),
                 predictivePopTransitionSpec =
-                    if (instant) NoPredictiveTransition else defaultPredictivePopTransitionSpec<MinLauncherNavKey>(),
+                    if (instant) NoPredictiveTransition else defaultPredictivePopTransitionSpec(),
                 entryProvider =
-                    entryProvider<MinLauncherNavKey> {
+                    entryProvider {
                         entry<HomeKey> { HomeEntry(repository, backStack) }
                         entry<DrawerKey> { key -> DrawerEntry(repository, key, backStack) }
                         entry<SettingsKey> { SettingsEntry(repository, backStack) }

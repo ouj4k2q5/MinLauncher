@@ -102,16 +102,10 @@ private fun Context.hasEinkRefreshRate(): Boolean {
 
 // Boox devices report 60Hz+ refresh rates, so the refresh rate check misses them
 @SuppressLint("PrivateApi")
-private fun isOnyxDevice(): Boolean {
-    if (Build.MANUFACTURER.equals("ONYX", ignoreCase = true)) return true
-    return try {
+private fun isOnyxDevice(): Boolean =
+    Build.MANUFACTURER.equals("ONYX", ignoreCase = true) ||
         // Onyx firmware ships its e-ink SDK classes in the boot classpath
-        Class.forName("android.onyx.ViewUpdateHelper")
-        true
-    } catch (_: Throwable) {
-        false
-    }
-}
+        runCatching { Class.forName("android.onyx.ViewUpdateHelper") }.isSuccess
 
 private fun isKnownEinkModel(): Boolean {
     val brand = Build.BRAND.lowercase()
