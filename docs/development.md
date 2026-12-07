@@ -69,10 +69,10 @@ there is deliberately no minimum-coverage gate):
 ./gradlew createDebugUnitTestCoverageReport
 ```
 
-The HTML report and the JaCoCo XML land in
-`app/build/reports/coverage/test/debug/`. CI generates the report on every push
-and includes it in the `reports` artifact. The JaCoCo version is pinned in
-[libs.versions.toml](../gradle/libs.versions.toml).
+The HTML, XML, and CSV (`jacocoDebugUnitTestCsvReport`, finalized automatically)
+reports land in `app/build/reports/coverage/test/debug/`. CI generates the
+report on every push and includes it in the `reports` artifact. The JaCoCo
+version is pinned in [libs.versions.toml](../gradle/libs.versions.toml).
 
 CI also posts the coverage table as a pull request comment (updated on each
 push while the PR is open) and to the Actions run's summary page, via the
@@ -80,6 +80,13 @@ pinned [madrapps/jacoco-report](https://github.com/Madrapps/jacoco-report)
 action. This is report-only: there is no coverage threshold that fails the
 build, and fork PRs skip the comment because their `GITHUB_TOKEN` is
 read-only.
+
+On green pushes to `main`, CI also computes the `INSTRUCTION` coverage badge
+JSON from `report.csv` via `cicirello/jacoco-badge-generator` and updates
+`io.github.ouj4k2q5.minlauncher.coverage.json` in a GitHub Gist via
+`Schneegans/dynamic-badges-action` (consumed by the `README.md`
+`shields.io/endpoint` badge) when the `COVERAGE_GIST_ID` repository variable
+and `GIST_SECRET` secret (`gist` scope) are configured.
 
 ## Code style and static analysis
 

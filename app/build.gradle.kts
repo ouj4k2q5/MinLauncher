@@ -1,5 +1,6 @@
 import org.gradle.api.tasks.testing.Test
 import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
+import org.gradle.testing.jacoco.tasks.JacocoReport
 import java.util.Properties
 
 plugins {
@@ -9,6 +10,7 @@ plugins {
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
     alias(libs.plugins.roborazzi)
+    jacoco
 }
 
 // version.properties holds the released version as a literal committed by
@@ -145,6 +147,10 @@ detekt {
     config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
 }
 
+jacoco {
+    toolVersion = libs.versions.jacoco.get()
+}
+
 dependencies {
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlinx.coroutines.android)
@@ -215,4 +221,45 @@ afterEvaluate {
             excludes = listOf("jdk.internal.*")
         }
     }
+}
+
+// AGP's createDebugUnitTestCoverageReport writes HTML and XML only (no CSV),
+// so generate a companion CSV report over the same test execution data for
+// cicirello/jacoco-badge-generator in CI.
+val jacocoDebugUnitTestCsvReport =
+    tasks.register<JacocoReport>("jacocoDebugUnitTestCsvReport") {
+        dependsOn("testDebugUnitTest")
+        group = "verification"
+        description = "Generates JaCoCo CSV coverage report for debug unit tests."
+
+        reports {
+            csv.required = true
+            csv.outputLocation = layout.buildDirectory.file("reports/coverage/test/debug/report.csv")
+            xml.required = false
+            html.required = false
+        }
+
+        val excludes =
+            listOf(
+                "**/R.class",
+                "**/R$*.class",
+                "**/BuildConfig.*",
+                "**/Manifest*.*",
+            )
+        classDirectories.setFrom(
+            fileTree(layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")) {
+                exclude(excludes)
+            },
+            fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")) {
+                exclude(excludes)
+            },
+        )
+        sourceDirectories.setFrom(files("src/main/java", "src/debug/java"))
+        executionData.setFrom(
+            layout.buildDirectory.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec"),
+        )
+    }
+
+tasks.matching { it.name == "createDebugUnitTestCoverageReport" }.configureEach {
+    finalizedBy(jacocoDebugUnitTestCsvReport)
 }

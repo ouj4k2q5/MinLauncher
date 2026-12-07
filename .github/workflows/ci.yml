@@ -90,6 +90,44 @@ jobs:
           min-coverage-overall: 0
           min-coverage-changed-files: 0
 
+      - name: Calculate coverage with jacoco-badge-generator
+        id: coverage
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: cicirello/jacoco-badge-generator@v2.12.1
+        with:
+          jacoco-csv-file: app/build/reports/coverage/test/debug/report.csv
+          badges-directory: app/build/badges
+          generate-coverage-badge: false
+          generate-coverage-endpoint: true
+          coverage-endpoint-filename: io.github.ouj4k2q5.minlauncher.coverage.json
+          generate-workflow-summary: false
+
+      - name: Read generated coverage badge JSON
+        id: badge
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.COVERAGE_GIST_ID != ''
+        run: |
+          {
+            echo "message=$(jq -r '.message' app/build/badges/io.github.ouj4k2q5.minlauncher.coverage.json)"
+            echo "color=$(jq -r '.color' app/build/badges/io.github.ouj4k2q5.minlauncher.coverage.json)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Update coverage badge gist
+        # Updates the Gist JSON consumed by the README's shields.io/endpoint
+        # badge. Runs only on green pushes to main so PRs, fork runs, and failed
+        # builds never overwrite the main badge (and forks without COVERAGE_GIST_ID
+        # skip cleanly). continue-on-error keeps transient Gist API issues from
+        # failing an otherwise green build.
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.COVERAGE_GIST_ID != ''
+        continue-on-error: true
+        uses: Schneegans/dynamic-badges-action@v1.9.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: ${{ vars.COVERAGE_GIST_ID }}
+          filename: io.github.ouj4k2q5.minlauncher.coverage.json
+          label: coverage
+          message: ${{ steps.badge.outputs.message }}
+          color: ${{ steps.badge.outputs.color }}
+
       - name: Upload reports
         # Reports are most useful precisely when the build failed.
         if: always()
