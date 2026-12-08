@@ -2,8 +2,9 @@
 
 [![License: GPL v3](https://img.shields.io/github/license/ouj4k2q5/Minlauncher)](LICENSE)
 
-[![CI](https://github.com/ouj4k2q5/Minlauncher/actions/workflows/ci.yml/badge.svg)](https://github.com/ouj4k2q5/Minlauncher/actions/workflows/ci.yml)
 [![F-Droid](https://img.shields.io/f-droid/v/io.github.ouj4k2q5.minlauncher)](https://f-droid.org/packages/io.github.ouj4k2q5.minlauncher)
+[![CI](https://github.com/ouj4k2q5/Minlauncher/actions/workflows/ci.yml/badge.svg)](https://github.com/ouj4k2q5/Minlauncher/actions/workflows/ci.yml)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=ouj4k2q5_MinLauncher&metric=coverage&token=767378731692c75a935af5e045504bddc8349c6f)](https://sonarcloud.io/summary/new_code?id=ouj4k2q5_MinLauncher)
 
 A minimal, ad-free, offline launcher for Android
 

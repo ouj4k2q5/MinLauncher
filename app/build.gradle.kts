@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.sonarqube)
 }
 
 // version.properties holds the released version as a literal committed by
@@ -214,5 +215,12 @@ afterEvaluate {
             isIncludeNoLocationClasses = true
             excludes = listOf("jdk.internal.*")
         }
+    }
+}
+
+sonar {
+    properties {
+        property("sonar.projectKey", "ouj4k2q5_MinLauncher")
+        property("sonar.organization", "ouj4k2q5")
     }
 }

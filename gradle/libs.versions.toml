@@ -32,6 +32,7 @@ jacoco = "0.8.16"
 # plugin reuses this ref for the same reason.
 kotlinComposePlugin = "2.2.10"
 composeBom = "2026.11.01"
+sonarqube = "7.6.0.18749"
 [libraries]
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -68,3 +69,4 @@ detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlinComposePlugin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinComposePlugin" }
+sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
