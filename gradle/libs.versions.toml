@@ -31,7 +31,7 @@ jacoco = "0.8.16"
 # with the Kotlin compiler it is built against. The kotlinx-serialization
 # plugin reuses this ref for the same reason.
 kotlinComposePlugin = "2.2.10"
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 [libraries]
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
