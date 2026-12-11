@@ -52,6 +52,49 @@ git tag -a v1.0.0 -m "Release v1.0.0"  # fails in CI: version.properties still s
 git push origin v1.0.0
 ```
 
+## F-Droid verification
+
+After tagging, F-Droid's checkupdates bot automatically opens a merge
+request in [fdroiddata](https://gitlab.com/fdroid/fdroiddata/-/merge_requests)
+for the new version (usually within a few days), and its pipeline rebuilds
+the tagged commit to verify it against the release APK. Track the MR via
+the GitLab API:
+
+```bash
+curl -s "https://gitlab.com/api/v4/projects/fdroid%2Ffdroiddata/merge_requests?search=MinLauncher&state=opened" \
+| jq '.[] | {iid, title, labels, web_url}'
+```
+
+## Reproducible build configuration
+
+The release build follows the F-Droid [Reproducible Builds best
+practices](https://f-droid.org/docs/Reproducible_Builds/) and anchors the
+Gradle worker count as IzzyOnDroid
+[recommends](https://izzyondroid.org/docs/reproducibleBuilds/DebugFailedRBs/):
+
+- `org.gradle.workers.max=1` in `gradle.properties` limits Gradle to a
+  single worker so build output cannot depend on the build machine's core
+  count (Gradle worker execution only; R8's internal thread pools are
+  unaffected — the F-Droid page's core-count advice targets those, not
+  Gradle workers).
+- `isShrinkResources = false` in the `release` build type disables the
+  resource shrinker, whose output can differ between platforms.
+- ArtProfile tasks are disabled so that `assets/dexopt/baseline.prof`
+  and `baseline.profm` are not generated non-deterministically.
+- Vector-to-PNG generation does not apply here: AGP only generates PNGs from
+  vector drawables when minSdk is below 21, and this app's minSdk is 30, so
+  no configuration is needed.
+
+Disabled tasks are skipped, not undone: an incremental local build can still
+package a stale `assets/dexopt/` from before the task was disabled, so build
+any APK used for a reproducibility comparison with `./gradlew clean
+assembleRelease`.
+
+The trade-off of disabling the ArtProfile tasks is that the APK ships
+without a startup baseline profile (a small cold-start regression for a
+launcher app); a deterministic checked-in profile could restore that later
+if needed.
+
 ## Signing setup
 
 Create and safely back up a release keystore; losing it prevents updates to an
