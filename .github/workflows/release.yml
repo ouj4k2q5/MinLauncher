@@ -112,6 +112,21 @@ jobs:
           set -euo pipefail
           ./gradlew --stacktrace test lint assembleRelease
 
+      - name: Release APK must not contain baseline profiles
+        # Same content check as ci.yml, on the APK that gets published and
+        # compared against F-Droid's rebuild.
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/release/app-release.apk
+          if [[ ! -f "$apk" ]]; then
+            echo "::error::expected a signed release APK at $apk"
+            exit 1
+          fi
+          if unzip -l "$apk" | grep -q "assets/dexopt"; then
+            echo "::error::$apk contains baseline profiles"
+            exit 1
+          fi
+
       - name: Verify signature
         run: |
           set -euo pipefail

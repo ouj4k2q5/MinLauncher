@@ -69,6 +69,20 @@ jobs:
         # detekt/ktlintCheck; reports are uploaded either way via if: always().
         run: ./gradlew --stacktrace --continue test verifyRoborazziDebug createDebugUnitTestCoverageReport lint detekt ktlintCheck assembleDebug assembleRelease
 
+      - name: Release APK must not contain baseline profiles
+        # Assert the disabled ArtProfile tasks kept baseline profiles out of the release APK.
+        run: |
+          set -euo pipefail
+          apk=$(find app/build/outputs/apk/release -name '*.apk' -print -quit)
+          if [[ -z "$apk" ]]; then
+            echo "::error::no release APK found"
+            exit 1
+          fi
+          if unzip -l "$apk" | grep -q "assets/dexopt"; then
+            echo "::error::$apk contains baseline profiles"
+            exit 1
+          fi
+
       - name: Post coverage report
         # Parses the JaCoCo XML from the step above and posts the coverage
         # table as a PR comment (updated on every push while the PR is open)
