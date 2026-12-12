@@ -110,7 +110,10 @@ android {
         release {
             isDebuggable = false
             isMinifyEnabled = true
-            isShrinkResources = true
+            // Resource shrinker output can differ across build platforms, breaking
+            // F-Droid reproducibility.
+            // https://f-droid.org/docs/Reproducible_Builds/#resource-shrinker
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Without a keystore the APK is left unsigned, so assembleRelease still works
             // for anyone building from source.
@@ -131,6 +134,16 @@ android {
     }
     namespace = "app.minlauncher"
 }
+
+// Baseline profiles can be non-deterministic across build machines; disable
+// their tasks for F-Droid reproducibility.
+// https://f-droid.org/docs/Reproducible_Builds/
+tasks
+    .matching {
+        it.name.contains("ArtProfile")
+    }.configureEach {
+        enabled = false
+    }
 
 ktlint {
     // Kotlin formatting/lint via .editorconfig at the repo root.

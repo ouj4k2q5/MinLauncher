@@ -19,3 +19,15 @@
 # Line numbers are enough to locate the frame; the original file name adds nothing and
 # would leak the source layout, so replace it with a placeholder.
 -renamesourcefileattribute SourceFile
+
+# Keep R8 from machine-dependently narrowing this suspend function's
+# Continuation parameter, which breaks F-Droid reproducible builds.
+# https://izzyondroid.org/docs/reproducibleBuilds/DebugFailedRBs/
+-keep class kotlinx.coroutines.flow.FlowKt__LimitKt {
+    *** *emitAbort*(...);
+}
+
+# Kept per the F-Droid reproducible builds documentation.
+# https://f-droid.org/docs/Reproducible_Builds/#r8-optimizer
+-keep class kotlinx.coroutines.CoroutineExceptionHandler
+-keep class kotlinx.coroutines.internal.MainDispatcherFactory
