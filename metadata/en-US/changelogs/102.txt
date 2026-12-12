@@ -1,0 +1,1 @@
+Adjusted the release build configuration for F-Droid reproducible builds. No user-facing changes; permissions are unchanged and the app remains fully offline.
