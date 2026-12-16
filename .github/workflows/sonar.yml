@@ -59,6 +59,11 @@ jobs:
       - name: Generate test coverage report
         run: ./gradlew createDebugUnitTestCoverageReport
 
+      - name: Run Android Lint
+        # SonarQube's Android analyzer imports the Lint XML report; it must be
+        # generated before the SonarQube task runs.
+        run: ./gradlew lintDebug
+
       - name: Authenticate to SonarCloud
         id: auth
         uses: SonarSource/sonarqube-auth-action@v1.2
