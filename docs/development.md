@@ -81,6 +81,47 @@ action. This is report-only: there is no coverage threshold that fails the
 build, and fork PRs skip the comment because their `GITHUB_TOKEN` is
 read-only.
 
+## SonarQube analysis
+
+SonarQube analysis runs in a separate workflow ([`.github/workflows/sonar.yml`](../.github/workflows/sonar.yml)):
+
+- On every push to `main`.
+- On every pull request, except those opened by Dependabot or from forks.
+- On demand via `workflow_dispatch`, re-running analysis for `main`.
+
+Keeping SonarQube separate from CI means authentication failures never block
+the regular test, lint and build steps. Dependabot PRs and fork PRs are skipped
+because GitHub does not grant them the `id-token: write` permission required for
+OIDC authentication.
+
+### CI prerequisites
+
+For the GitHub Actions workflow to authenticate with SonarCloud:
+
+1. The SonarCloud project (`ouj4k2q5_MinLauncher`) must be linked to this
+   GitHub repository.
+2. The SonarCloud organization must have
+   **Secretless analysis for GitHub Actions** enabled.
+3. The workflow job requests `id-token: write` for OIDC; no repository
+   secret is required.
+
+If any of the above is missing, the auth step fails and the analysis does
+not run.
+
+### Local analysis
+
+To run the analysis locally, generate a SonarCloud user token with analysis
+permissions, export it as `SONAR_TOKEN`, and run:
+
+```bash
+./gradlew createDebugUnitTestCoverageReport sonar
+```
+
+Gradle executes the tasks in the order listed, so the coverage report is
+generated before the SonarQube analysis runs. The coverage XML report path is
+configured in `app/build.gradle.kts` so SonarCloud picks up the JaCoCo results
+automatically.
+
 ## Code style and static analysis
 
 Kotlin code is checked by [ktlint](https://pinterest.github.io/ktlint/) (formatting,

@@ -1,0 +1,71 @@
+name: SonarQube Analysis
+
+# Runs on every push to main, on pull requests, and can be triggered manually
+# for main. SonarCloud authentication uses GitHub OIDC; keeping this workflow
+# separate from CI means authentication failures never block the regular test,
+# lint and build steps. Dependabot PRs and PRs from forks are skipped because
+# GitHub denies them the id-token: write permission required for OIDC auth.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    # Manually re-run analysis for the main branch. No input is offered because
+    # the free plan does not support analyzing other branches.
+
+# Least privilege by default. The sonar job below adds id-token: write only
+# where OIDC authentication happens.
+permissions:
+  contents: read
+
+# Supersede an in-flight run when new commits arrive on the same branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  sonar:
+    name: SonarQube analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Skip Dependabot PRs and PRs from forks. Dependabot has no OIDC token
+    # access, and fork PRs are denied id-token: write by GitHub, so the auth
+    # step would fail for them anyway.
+    if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # SonarQube needs full git history for blame information
+
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar-${{ hashFiles('gradle/libs.versions.toml', 'app/build.gradle.kts') }}
+          restore-keys: ${{ runner.os }}-sonar-
+
+      - uses: gradle/actions/setup-gradle@v6.4.1
+        # Wrapper validation is built in, so no separate wrapper-validation step is
+        # needed. Caching is on by default and only writes from the default branch.
+
+      - name: Generate test coverage report
+        run: ./gradlew createDebugUnitTestCoverageReport
+
+      - name: Authenticate to SonarCloud
+        id: auth
+        uses: SonarSource/sonarqube-auth-action@v1.2
+        with:
+          export-env: false
+
+      - name: Run SonarQube analysis
+        env:
+          SONAR_TOKEN: ${{ steps.auth.outputs.sonar-token }}
+        run: ./gradlew sonar
