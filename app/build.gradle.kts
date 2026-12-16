@@ -239,5 +239,9 @@ sonar {
             "sonar.coverage.jacoco.xmlReportPaths",
             "build/reports/coverage/test/debug/report.xml",
         )
+        property(
+            "sonar.android.lint.report",
+            "build/reports/lint-results-debug.xml",
+        )
     }
 }
