@@ -52,7 +52,7 @@ jobs:
           key: ${{ runner.os }}-sonar-${{ hashFiles('gradle/libs.versions.toml', 'app/build.gradle.kts') }}
           restore-keys: ${{ runner.os }}-sonar-
 
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         # Wrapper validation is built in, so no separate wrapper-validation step is
         # needed. Caching is on by default and only writes from the default branch.
 
